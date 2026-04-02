@@ -9,8 +9,7 @@ from sqlalchemy import func
 class UserStatistics(Resource):
     def get(self):
         registered = Users.query.count()
-        confirmed = Users.query.filter_by(verified=True).count()
-        data = {"registered": registered, "confirmed": confirmed}
+        data = {"registered": registered}
         return {"success": True, "data": data}
 
 

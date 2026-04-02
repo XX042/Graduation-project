@@ -13,7 +13,7 @@
 | 管理后台层 | `CTFd/admin/` | 管理员配置、题目管理、用户与战队管理、导入导出、统计面板 | `admin/__init__.py` 与各子模块 |
 | API 层 | `CTFd/api/` | 提供 `/api/v1/*` REST 接口，供前端异步请求与插件对接 | `flask_restplus` 命名空间注册 |
 | 数据模型层 | `CTFd/models/__init__.py` | 定义核心 ORM 模型、关系、积分与排名相关属性方法 | `Users`、`Teams`、`Challenges`、`Solves` 等 |
-| 通用能力层 | `CTFd/utils/` | 封装配置、鉴权、时间、可见性、上传、积分、初始化、邮件、日志等横切逻辑 | `utils/config`、`utils/scores`、`utils/security` |
+| 通用能力层 | `CTFd/utils/` | 封装配置、鉴权、时间、可见性、上传、积分、初始化、日志等横切逻辑 | `utils/config`、`utils/scores`、`utils/security` |
 | 插件扩展层 | `CTFd/plugins/` | 注册题型、Flag 校验器、自定义动态靶机与比赛环境扩展 | `dynamic_challenges`、`ctfd-owl`、`aliyun-instance`、`ctfd_glowworm` |
 | 主题与静态资源层 | `CTFd/themes/` | 用户端与后台模板、样式、资源文件 | `core`、`H1ve-theme`、`admin` |
 | 迁移与部署层 | `migrations/`、`single.yml`、`Dockerfile`、`docker-entrypoint.sh`、`frp/` | 数据库迁移、容器部署、服务启动、FRP 配置 | Alembic、Docker Compose、FRP 配置文件 |
@@ -52,8 +52,8 @@
 | 模块 | 主要职责 | 关键实现 |
 | --- | --- | --- |
 | `CTFd/views.py` | 提供站点公共页面与系统基础路由 | `/setup` 首次初始化；`/` 与 `/<path:route>` 渲染自定义页面；`/files/*` 控制题目附件下载权限；`/themes/*` 提供主题静态资源 |
-| `CTFd/auth.py` | 认证与账号生命周期 | 邮箱验证、密码重置、注册、登录、OAuth 登录/回调、注销 |
-| `CTFd/challenges.py` | 题目列表页入口 | 仅负责渲染题目页壳子，具体题目数据依赖前端再请求 API；同时校验比赛时间、邮箱验证、可见性与队伍状态 |
+| `CTFd/auth.py` | 认证与账号生命周期 | 用户名注册、用户名登录、OAuth 登录/回调、注销，以及兼容保留的确认/重置路由 |
+| `CTFd/challenges.py` | 题目列表页入口 | 仅负责渲染题目页壳子，具体题目数据依赖前端再请求 API；同时校验比赛时间、访问可见性与队伍状态 |
 | `CTFd/scoreboard.py` | 排行榜页入口 | 调用 `utils.scores.get_standings()` 获取排名，并使用缓存降低查询压力 |
 | `CTFd/teams.py` | 战队模式页面 | 队伍列表、加入队伍、创建队伍、私有队伍页、公开队伍详情页 |
 | `CTFd/users.py` | 用户模式页面 | 用户列表、个人主页、公开资料页 |
@@ -140,25 +140,24 @@
 | 目录/文件 | 功能 | 实现重点 |
 | --- | --- | --- |
 | `CTFd/utils/__init__.py` | 配置读写与 Markdown 能力 | `get_config()` 带缓存；`set_config()` 写库并清缓存 |
-| `CTFd/utils/config/__init__.py` | 配置派生逻辑 | 用户模式、主题名、比赛名、邮件能力、是否完成初始化 |
+| `CTFd/utils/config/__init__.py` | 配置派生逻辑 | 用户模式、主题名、比赛名、是否完成初始化 |
 | `CTFd/utils/config/pages.py` | 页面读取逻辑 | 自定义页面获取 |
 | `CTFd/utils/config/visibility.py` | 页面/题目/分数可见性 | 控制注册页、题目页、排行榜、账户页是否开放 |
 | `CTFd/utils/initialization/__init__.py` | 应用初始化与请求处理链 | 模板全局、日志初始化、事件初始化、CSRF、访问跟踪、安装检查 |
 | `CTFd/utils/security/auth.py` | Session 登录态 | `login_user()` / `logout_user()` |
 | `CTFd/utils/security/csrf.py` | CSRF nonce | 所有写请求校验依赖这里 |
-| `CTFd/utils/security/signing.py` | 签名与反序列化 | 邮件验证、重置密码、下载 token 等场景使用 |
+| `CTFd/utils/security/signing.py` | 签名与反序列化 | 兼容路由参数与下载 token 等场景使用 |
 | `CTFd/utils/security/passwords.py` | 密码相关安全策略 | 密码长度、复杂度等逻辑可能在此扩展 |
 | `CTFd/utils/scores/__init__.py` | 排名与积分聚合 | 通过 `Solves + Awards` 联合计算排名，支持冻结榜 |
 | `CTFd/utils/uploads/__init__.py` | 文件上传/删除入口 | 根据 `UPLOAD_PROVIDER` 选择本地或 S3 上传器 |
 | `CTFd/utils/uploads/uploaders.py` | 上传器实现 | `FilesystemUploader` 与 `S3Uploader` |
 | `CTFd/utils/decorators/` | 各类路由装饰器 | 管理员校验、登录校验、频率限制、比赛时间限制、队伍模式限制 |
-| `CTFd/utils/email/` | 邮件发送适配 | SMTP / Mailgun |
 | `CTFd/utils/modes/` | 用户模式与战队模式抽象 | 决定积分主体和账户 URL 生成方式 |
 | `CTFd/utils/user/` | 当前用户、当前队伍、IP 等上下文 | 页面权限和提交流程广泛依赖 |
 | `CTFd/utils/events/` | 事件管理器 | Redis / 本地事件实现切换 |
 | `CTFd/utils/logging/` | 业务日志输出 | 登录、注册、提交等日志 |
 | `CTFd/utils/migrations/` | 迁移辅助 | 创建数据库、版本标记等 |
-| `CTFd/utils/validators/` | 表单与输入校验 | 邮箱、安全 URL 等 |
+| `CTFd/utils/validators/` | 表单与输入校验 | 安全 URL、国家代码等 |
 | `CTFd/utils/dates/` | 时间相关工具 | 比赛开始/结束/暂停/冻结判断 |
 
 ---
@@ -276,7 +275,7 @@
 
 | 场景 | 推荐切入点 |
 | --- | --- |
-| 登录、注册、邮箱验证问题 | `CTFd/auth.py` + `utils/security` + `utils/email` |
+| 登录、注册、认证流程问题 | `CTFd/auth.py` + `utils/security` |
 | 题目显示、提交、积分异常 | `CTFd/api/v1/challenges.py`、`plugins/challenges/`、`plugins/dynamic_challenges/`、`models`、`utils/scores` |
 | 排行榜错误 | `CTFd/scoreboard.py`、`utils/scores/__init__.py`、`Users/Teams.get_score()` |
 | 页面可见性不符合预期 | `utils/config/visibility.py`、对应装饰器 |

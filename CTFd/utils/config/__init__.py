@@ -46,37 +46,6 @@ def is_scoreboard_frozen():
     return False
 
 
-def can_send_mail():
-    return mailserver() or mailgun()
-
-
-def get_mail_provider():
-    if app.config.get("MAIL_SERVER") and app.config.get("MAIL_PORT"):
-        return "smtp"
-    if get_config("mail_server") and get_config("mail_port"):
-        return "smtp"
-    if app.config.get("MAILGUN_API_KEY") and app.config.get("MAILGUN_BASE_URL"):
-        return "mailgun"
-    if get_config("mailgun_api_key") and get_config("mailgun_base_url"):
-        return "mailgun"
-
-
-def mailgun():
-    if app.config.get("MAILGUN_API_KEY") and app.config.get("MAILGUN_BASE_URL"):
-        return True
-    if get_config("mailgun_api_key") and get_config("mailgun_base_url"):
-        return True
-    return False
-
-
-def mailserver():
-    if app.config.get("MAIL_SERVER") and app.config.get("MAIL_PORT"):
-        return True
-    if get_config("mail_server") and get_config("mail_port"):
-        return True
-    return False
-
-
 def get_themes():
     dir = os.path.join(app.root_path, "themes")
     return [

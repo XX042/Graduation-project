@@ -31,19 +31,6 @@ def is_admin():
         return session["type"] == "admin"
     else:
         return False
-
-
-def is_verified():
-    if get_config("verify_emails"):
-        user = get_current_user()
-        if user:
-            return user.verified
-        else:
-            return False
-    else:
-        return True
-
-
 def get_ip(req=None):
     """ Returns the IP address of the currently in scope request. The approach is to define a list of trusted proxies
      (in this case the local network), and only trust the most recently defined untrusted IP address.

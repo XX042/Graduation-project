@@ -228,7 +228,6 @@ class Users(db.Model):
     # User names are not constrained to be unique to allow for official/unofficial teams.
     name = db.Column(db.String(128))
     password = db.Column(db.String(128))
-    email = db.Column(db.String(128), unique=True)
     type = db.Column(db.String(80))
     secret = db.Column(db.String(128))
 
@@ -239,7 +238,6 @@ class Users(db.Model):
     bracket = db.Column(db.String(32))
     hidden = db.Column(db.Boolean, default=False)
     banned = db.Column(db.Boolean, default=False)
-    verified = db.Column(db.Boolean, default=False)
 
     # Relationship for Teams
     team_id = db.Column(db.Integer, db.ForeignKey("teams.id"))
@@ -372,7 +370,6 @@ class Teams(db.Model):
     oauth_id = db.Column(db.Integer, unique=True)
     # Team names are not constrained to be unique to allow for official/unofficial teams.
     name = db.Column(db.String(128))
-    email = db.Column(db.String(128), unique=True)
     password = db.Column(db.String(128))
     secret = db.Column(db.String(128))
 
