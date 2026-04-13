@@ -1,4 +1,6 @@
-version: '3.5'
+# Local development stack without nginx.
+# CTFd is exposed on host port 8000.
+# FRPS uses high ports on the host to avoid Windows services occupying 80/443.
 
 services:
 
@@ -10,6 +12,7 @@ services:
     image: h1ve-main
     user: root
     restart: always
+    # Local CTFd entrypoint.
     ports:
       - 8000:4000
     environment:
@@ -34,7 +37,7 @@ services:
         ipv4_address: 10.2.0.10
 
   db:
-    image: mariadb:10.4
+    image: mariadb:10.11
     restart: always
     environment:
       - MYSQL_ROOT_PASSWORD=ctfd
@@ -49,7 +52,7 @@ services:
     command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=0]
 
   cache:
-    image: redis:4
+    image: redis:7.4-alpine
     restart: always
     volumes:
     - .data/redis:/data
@@ -57,14 +60,16 @@ services:
        internal:
 
   frps:
-    image: d0g3/h1ve-frp
-    # you can build image by yourself if you want.
-    # build: ./frp
+    build:
+      context: ./frp
+    image: h1ve-frp-local
     restart: always
     volumes:
       - ./frp:/conf/
     ports:
-      - 80:80
+      - 7000:7000
+      - 8081:8081
+      - 8443:8443
     entrypoint:
       - /app/frps
       - -c
@@ -74,9 +79,7 @@ services:
         ipv4_address: 10.1.0.3
 
   frpc:
-    image: d0g3/h1ve-frp
-    # you can build image by yourself if you want.
-    # build: ./frp
+    image: h1ve-frp-local
     restart: always
     volumes:
       - ./frp:/conf/

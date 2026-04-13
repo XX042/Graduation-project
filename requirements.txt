@@ -1,4 +1,6 @@
 Flask==1.0.2
+Jinja2==2.11.3
+MarkupSafe==2.0.1
 Werkzeug==0.15.3
 Flask-SQLAlchemy==2.4.0
 Flask-Session==0.3.1
@@ -21,6 +23,7 @@ netaddr==0.7.19
 redis==3.0 # Adapt APScheduler
 datafreeze==0.1.0
 gevent==1.4.0
+greenlet==0.4.15
 python-dotenv==0.9.1
 flask-restplus==0.12.1
 pathlib2==2.3.2

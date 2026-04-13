@@ -241,18 +241,19 @@
 | `migrations/` | Alembic 迁移脚本 |
 | `manage.py` | 管理命令入口 |
 | `Dockerfile` / `Dockerfile_Basic` | 镜像构建 |
-| `single.yml` / `single-nginx.yml` | 容器编排，通常包含 CTFd、MariaDB、Redis、FRP 等组件 |
+| `single.yml` | 容器编排，作为本地开发基线，通常包含 CTFd、MariaDB、Redis、FRP 等组件 |
 | `docker-entrypoint.sh` | 容器启动前后的初始化逻辑 |
 | `frp/` | FRP 客户端/服务端配置与镜像文件 |
-| `nginx/` | Nginx 配置 |
 | `serve.py` / `wsgi.py` | 应用启动入口 |
+
+当前仓库默认仅维护 `single.yml` 这一套本地开发编排，不再包含 Nginx、HTTPS 与域名入口层。
 
 对部署层的改动尤其要关注以下风险：
 
 | 风险点 | 说明 |
 | --- | --- |
 | 插件依赖外部服务 | `ctfd-owl`、`aliyun-instance`、`ctfd_glowworm` 可能依赖 Docker、云 API、FRP、定时任务 |
-| 路径/代理问题 | `APPLICATION_ROOT`、`REVERSE_PROXY`、`ProxyFix`、FRP/Nginx 配置会共同影响访问路径 |
+| 路径/代理问题 | `APPLICATION_ROOT`、`REVERSE_PROXY`、`ProxyFix`、FRP 配置会共同影响访问路径 |
 | 数据库迁移 | 新增字段或模型时，不能只改 ORM，不补迁移会导致运行环境不一致 |
 
 ---

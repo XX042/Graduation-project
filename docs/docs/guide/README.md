@@ -12,17 +12,14 @@ git clone https://github.com/D0g3-Lab/H1ve.git
 cd H1ve
 ```
 
-### Single Mode (Recommended)
+### Local Development Mode
 
 ```bash
 docker-compose -f single.yml up
 ```
 
-### Single-Nginx Mode
-
-```bash
-docker-compose -f single-nginx.yml up
-```
+默认通过 `http://127.0.0.1:8000/` 访问 CTFd。
+本地开发编排不再包含 Nginx，也不提供 HTTPS 与域名入口；宿主机 `80` 端口保留给 FRP 相关插件调试。
 
 Know more on the [wiki](https://github.com/D0g3-Lab/H1ve/wiki)
 

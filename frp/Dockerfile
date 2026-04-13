@@ -1,18 +1,21 @@
-FROM golang:1.12-alpine
-RUN apk update && apk add git make
-RUN mkdir -p /go/src/github.com/fatedier \
-        && cd /go/src/github.com/fatedier \
-        && git clone https://github.com/fatedier/frp \
-        && cd frp \
-        && make
+FROM alpine:3.20
 
-FROM alpine:latest
+ARG FRP_VERSION=0.34.3
+ARG FRP_ARCH=amd64
 
 WORKDIR /app
 ENV PATH=$PATH:/app
-COPY --from=0 /go/src/github.com/fatedier/frp/bin/frp* /app/
+
+RUN apk add --no-cache ca-certificates tar wget \
+    && wget -O /tmp/frp.tar.gz \
+        https://github.com/fatedier/frp/releases/download/v${FRP_VERSION}/frp_${FRP_VERSION}_linux_${FRP_ARCH}.tar.gz \
+    && tar -xzf /tmp/frp.tar.gz -C /tmp \
+    && mv /tmp/frp_${FRP_VERSION}_linux_${FRP_ARCH}/frps /app/frps \
+    && mv /tmp/frp_${FRP_VERSION}_linux_${FRP_ARCH}/frpc /app/frpc \
+    && chmod +x /app/frps /app/frpc \
+    && rm -rf /tmp/frp.tar.gz /tmp/frp_${FRP_VERSION}_linux_${FRP_ARCH}
+
 COPY . /conf
 RUN chmod +x /conf/run.sh
 EXPOSE 80
 EXPOSE 7400
-# CMD ["/conf/run.sh"]

@@ -50,6 +50,9 @@ sudo vim /etc/docker/daemon.json
 	cd H1ve
 	docker-compose -f single.yml up
 
+首次启动完成后，通过 `http://127.0.0.1:8000/` 访问 CTFd。
+当前本地开发编排不再包含 Nginx，HTTPS 与域名代理入口已移除；宿主机 `80` 端口保留给 FRP 服务。
+
 ### 常用docker命令
 
 	启动服务：
