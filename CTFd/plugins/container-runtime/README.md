@@ -1,15 +1,15 @@
-# CTFd-Owl
+# Container Runtime
 
-**Dynamic Check Challenges with docker-compose for CTFd**
+**Dynamic container-backed challenge environments for the competition platform**
 
 
 
 ## Installation
 
-**REQUIRES: CTFd >= v2.x**
+**REQUIRES: Platform core >= v2.x**
 
-1. Clone this repository to `CTFd/plugins`. It is important that the folder is
-named `ctfd-owl`.
+1. Place this plugin under the platform plugin directory. It is important that the folder is
+named `container-runtime`.
 
 ## How to Use
 
@@ -23,7 +23,7 @@ named `ctfd-owl`.
 
 **Max Renewal Time** 最大容器延长时间（超过将无法延长，达到时间后会自动摧毁）
 
-![docker-setting-demo-w150](./assets/demo_img/owl-docker_shrink.png)
+![docker-setting-demo-w150](./assets/demo_img/container-docker.png)
 
 
 
@@ -46,7 +46,7 @@ admin_addr = 0.0.0.0
 admin_port = 7400
 ```
 
-![frp-setting-demo-w150](./assets/demo_img/owl-frp_shrink.png)
+![frp-setting-demo-w150](./assets/demo_img/container-frp.png)
 
 ### Add Challenge
 
@@ -60,16 +60,16 @@ admin_port = 7400
 
 **FRP Port** 题目内网端口(例子中为`80`)
 
-![owl-challenges-demo-w150](./assets/demo_img/owl-challenges_shrink.png)
+![container-challenges-demo-w150](./assets/demo_img/container-challenges.png)
 
 
 
 ### Demo
 
-![instance-demo-w150](./assets/demo_img/owl-instance_shrink.png)
+![instance-demo-w150](./assets/demo_img/container-instance.png)
 
-![containers-demo-w150](./assets/demo_img/owl-containers_shrink.png)
+![containers-demo-w150](./assets/demo_img/container-list.png)
 
-## Twins
+## Notes
 
-* [CTFd-Whale](https://github.com/glzjin/CTFd-Whale) (Support docker-swarm)
+This plugin is designed for docker-compose based challenge instances.

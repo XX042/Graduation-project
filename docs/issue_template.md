@@ -5,9 +5,9 @@ In order to help us recurrence and fix bugs, please follow issue-rules as follow
 
 ### New Issue Checklist (自检清单)
 
-- [ ] Updated H1ve to the latest version (是否更新到最新版本)
-- [ ] I have read the [README](https://github.com/D0g3-Lab/H1ve/blob/master/README.md)
-- [ ] I searched for [existing GitHub issues](https://github.com/D0g3-Lab/H1ve/issues)
+- [ ] Updated the platform to the latest local revision (是否已更新到当前仓库最新版本)
+- [ ] I have read the deployment and usage documentation (是否已阅读部署与使用文档)
+- [ ] I searched for existing issues (是否已检索现有 Issue)
 
 ### Issue Description (问题描述)
 <!-- Please include what's happening, expected behavior, and any relevant code samples -->

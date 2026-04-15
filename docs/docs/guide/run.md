@@ -46,11 +46,11 @@ sudo vim /etc/docker/daemon.json
 
 ### 拉取仓库
 
-	git clone https://github.com/D0g3-Lab/H1ve.git
-	cd H1ve
+	git clone <your-repository-url>
+	cd <project-directory>
 	docker-compose -f single.yml up
 
-首次启动完成后，通过 `http://127.0.0.1:8000/` 访问 CTFd。
+首次启动完成后，通过 `http://127.0.0.1:8000/` 访问平台。
 当前本地开发编排不再包含 Nginx，HTTPS 与域名代理入口已移除；宿主机 `80` 端口保留给 FRP 服务。
 
 ### 常用docker命令

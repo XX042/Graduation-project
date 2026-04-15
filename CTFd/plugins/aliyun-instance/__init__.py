@@ -221,8 +221,6 @@ def load(app):
             for r in results:
                 ControlUtil.destroy_instance(r.user_id)
 
-            FrpUtils.update_frp_redirect()
-
     app.register_blueprint(ali_blueprint)
 
     try:
@@ -235,6 +233,6 @@ def load(app):
         scheduler.start()
         scheduler.add_job(id='aliyun-instance-auto-clean', func=auto_clean_container, trigger="interval", seconds=300)
 
-        print("[CTFd Ali-ECS]Started successfully")
+        print("[Aliyun Instance] Started successfully")
     except IOError:
         pass

@@ -30,6 +30,10 @@ if sys.version_info[0] < 3:
 
 __version__ = "2.1.5"
 
+THEME_ALIASES = {
+    "H1ve-theme": "xxctf-theme",
+}
+
 
 class CTFdRequest(Request):
     @cached_property
@@ -89,6 +93,7 @@ class ThemeLoader(FileSystemLoader):
 
         # Load regular theme data
         theme = utils.get_config("ctf_theme")
+        theme = THEME_ALIASES.get(theme, theme)
         template = "/".join([theme, "templates", template])
         return super(ThemeLoader, self).get_source(environment, template)
 
@@ -195,7 +200,10 @@ def create_app(config="CTFd.config.Config"):
         if not version:
             utils.set_config("ctf_version", __version__)
 
-        if not utils.get_config("ctf_theme"):
+        configured_theme = utils.get_config("ctf_theme")
+        if configured_theme in THEME_ALIASES:
+            utils.set_config("ctf_theme", THEME_ALIASES[configured_theme])
+        elif not configured_theme:
             utils.set_config("ctf_theme", "core")
 
         update_check(force=True)

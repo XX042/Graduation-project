@@ -1,16 +1,16 @@
 ---
 home: true
-heroImage: /hive-logo.jpg
-heroText: H1ve
-tagline: An Easy / Quick / Cheap Integrated AD Platform
+heroImage: /platform-logo.jpg
+heroText: XXCTF
+tagline: A Flexible CTF Competition Platform
 actionText: 快速上手 →
 actionLink: /guide/
 features:
-- title: Easy
-  details: 简易
-- title: Quick
+- title: Flexible
+  details: 灵活
+- title: Fast
   details: 快速
-- title: Cheap
-  details: 低成本
-footer: Apache License 2.0 | Copyright © 2019-2020 D0g3
+- title: Practical
+  details: 实用
+footer: Apache License 2.0 | See repository notices for upstream attributions
 ---

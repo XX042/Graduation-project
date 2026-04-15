@@ -1,0 +1,4 @@
+{
+    "name": "Container Runtime",
+    "route": "/plugins/container-runtime/admin/settings"
+}

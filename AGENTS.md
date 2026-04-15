@@ -14,8 +14,8 @@
 | API 层 | `CTFd/api/` | 提供 `/api/v1/*` REST 接口，供前端异步请求与插件对接 | `flask_restplus` 命名空间注册 |
 | 数据模型层 | `CTFd/models/__init__.py` | 定义核心 ORM 模型、关系、积分与排名相关属性方法 | `Users`、`Teams`、`Challenges`、`Solves` 等 |
 | 通用能力层 | `CTFd/utils/` | 封装配置、鉴权、时间、可见性、上传、积分、初始化、日志等横切逻辑 | `utils/config`、`utils/scores`、`utils/security` |
-| 插件扩展层 | `CTFd/plugins/` | 注册题型、Flag 校验器、自定义动态靶机与比赛环境扩展 | `dynamic_challenges`、`ctfd-owl`、`aliyun-instance`、`ctfd_glowworm` |
-| 主题与静态资源层 | `CTFd/themes/` | 用户端与后台模板、样式、资源文件 | `core`、`H1ve-theme`、`admin` |
+| 插件扩展层 | `CTFd/plugins/` | 注册题型、Flag 校验器、自定义动态靶机与比赛环境扩展 | `dynamic_challenges`、`container-runtime`、`aliyun-instance`、`ctfd_glowworm` |
+| 主题与静态资源层 | `CTFd/themes/` | 用户端与后台模板、样式、资源文件 | `core`、`xxctf-theme`、`admin` |
 | 迁移与部署层 | `migrations/`、`single.yml`、`Dockerfile`、`docker-entrypoint.sh`、`frp/` | 数据库迁移、容器部署、服务启动、FRP 配置 | Alembic、Docker Compose、FRP 配置文件 |
 
 ---
@@ -182,7 +182,7 @@
 
 | 插件 | 主要功能 | 关键实现特征 |
 | --- | --- | --- |
-| `CTFd/plugins/ctfd-owl/` | 基于容器/FRP 的动态靶机题型 | 注册 `dynamic_check_docker` 题型；提供管理员配置、容器列表、实例创建/销毁/续期；依赖 `DBUtils`、`ControlUtil`、`FrpUtils` |
+| `CTFd/plugins/container-runtime/` | 基于容器/FRP 的动态靶机题型 | 注册 `dynamic_check_docker` 题型；提供管理员配置、容器列表、实例创建/销毁/续期；依赖 `DBUtils`、`ControlUtil`、`FrpUtils` |
 | `CTFd/plugins/aliyun-instance/` | 基于阿里云 ECS 的实例型题目 | 为用户分配云实例；包含实例创建、销毁、续期、自动清理与 FRP 更新等逻辑 |
 | `CTFd/plugins/ctfd_glowworm/` | 攻防赛/轮转环境类扩展 | 管理环境初始化、容器信息、攻击记录、Flag 更新、定时任务、环境编排 |
 | `CTFd/plugins/ctfd-matrix-scoreboard/` | 矩阵式排行榜显示 | 提供额外的排行榜展示样式 |
@@ -212,7 +212,7 @@
 | 目录 | 作用 |
 | --- | --- |
 | `CTFd/themes/core/` | 原生主题基础实现 |
-| `CTFd/themes/H1ve-theme/` | 当前项目默认主题；`views.setup()` 会将 `ctf_theme` 默认设置为 `H1ve-theme` |
+| `CTFd/themes/xxctf-theme/` | 当前项目默认主题；`views.setup()` 会将 `ctf_theme` 默认设置为 `xxctf-theme` |
 | `CTFd/themes/admin/` | 后台模板与静态资源 |
 
 补充说明：
@@ -252,7 +252,7 @@
 
 | 风险点 | 说明 |
 | --- | --- |
-| 插件依赖外部服务 | `ctfd-owl`、`aliyun-instance`、`ctfd_glowworm` 可能依赖 Docker、云 API、FRP、定时任务 |
+| 插件依赖外部服务 | `container-runtime`、`aliyun-instance`、`ctfd_glowworm` 可能依赖 Docker、云 API、FRP、定时任务 |
 | 路径/代理问题 | `APPLICATION_ROOT`、`REVERSE_PROXY`、`ProxyFix`、FRP 配置会共同影响访问路径 |
 | 数据库迁移 | 新增字段或模型时，不能只改 ORM，不补迁移会导致运行环境不一致 |
 

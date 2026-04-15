@@ -37,14 +37,14 @@ def load(app):
     app.db.create_all()
     CHALLENGE_CLASSES["dynamic_check_docker"] = DynamicCheckValueChallenge
     register_plugin_assets_directory(
-        app, base_path="/plugins/ctfd-owl/assets/"
+        app, base_path="/plugins/container-runtime/assets/"
     )
-    owl_blueprint = Blueprint(
-        "ctfd-owl",
+    runtime_blueprint = Blueprint(
+        "container-runtime",
         __name__,
         template_folder="templates",
         static_folder="assets",
-        url_prefix="/plugins/ctfd-owl"
+        url_prefix="/plugins/container-runtime"
     )
 
     log_dir = app.config["LOG_FOLDER"]
@@ -68,7 +68,7 @@ def load(app):
     logger_owl.addHandler(stdout)
     logger_owl.propagate = 0
 
-    @owl_blueprint.route('/admin/settings', methods=['GET'])
+    @runtime_blueprint.route('/admin/settings', methods=['GET'])
     @admins_only
     # list plugin settings
     def admin_list_configs():
@@ -76,7 +76,7 @@ def load(app):
         return render_template('configs.html', configs=configs)
 
 
-    @owl_blueprint.route('/admin/settings', methods=['PATCH'])
+    @runtime_blueprint.route('/admin/settings', methods=['PATCH'])
     @admins_only
     # modify plugin settings
     def admin_save_configs():
@@ -84,7 +84,7 @@ def load(app):
         DBUtils.save_all_configs(req.items())
         return jsonify({'success': True})
 
-    @owl_blueprint.route("/admin/containers", methods=['GET'])
+    @runtime_blueprint.route("/admin/containers", methods=['GET'])
     @admins_only
     # list alive containers
     def admin_list_containers():
@@ -102,7 +102,7 @@ def load(app):
         return render_template("containers.html", containers=containers, pages=pages, curr_page=page,
                                curr_page_start=page_start, configs=configs, mode=mode)
 
-    @owl_blueprint.route("/admin/containers", methods=['PATCH'])
+    @runtime_blueprint.route("/admin/containers", methods=['PATCH'])
     @admins_only
     def admin_expired_container():
         user_id = request.args.get('user_id')
@@ -110,7 +110,7 @@ def load(app):
         ControlUtil.expired_container(user_id=user_id, challenge_id=challenge_id)
         return jsonify({'success': True})
 
-    @owl_blueprint.route("/admin/containers", methods=['DELETE'])
+    @runtime_blueprint.route("/admin/containers", methods=['DELETE'])
     @admins_only
     def admin_delete_container():
         user_id = request.args.get('user_id')
@@ -118,7 +118,7 @@ def load(app):
         return jsonify({'success': True})
 
     # instances
-    @owl_blueprint.route('/container', methods=['GET'])
+    @runtime_blueprint.route('/container', methods=['GET'])
     @authed_only
     def list_container():
         try:
@@ -162,7 +162,7 @@ def load(app):
         except Exception as e:
             return jsonify({'success': False, 'msg': str(e)})
 
-    @owl_blueprint.route('/container', methods=['POST'])
+    @runtime_blueprint.route('/container', methods=['POST'])
     @authed_only
     def new_container():
         try:
@@ -198,7 +198,7 @@ def load(app):
         except Exception as e:
             return jsonify({'success': False, 'msg': str(e)})
 
-    @owl_blueprint.route('/container', methods=['DELETE'])
+    @runtime_blueprint.route('/container', methods=['DELETE'])
     @authed_only
     def destroy_container():
         user_id = get_mode()
@@ -211,7 +211,7 @@ def load(app):
         else:
             return jsonify({'success': False, 'msg': 'Failed when destroy instance, please contact with the admin!'})
 
-    @owl_blueprint.route('/container', methods=['PATCH'])
+    @runtime_blueprint.route('/container', methods=['PATCH'])
     @authed_only
     def renew_container():
         user_id = get_mode()
@@ -240,7 +240,7 @@ def load(app):
 
             FrpUtils.update_frp_redirect()
 
-    app.register_blueprint(owl_blueprint)
+    app.register_blueprint(runtime_blueprint)
 
     try:
         lock_file = open("/tmp/ctfd_owl.lock", "w")
@@ -250,8 +250,8 @@ def load(app):
         scheduler = APScheduler()
         scheduler.init_app(app)
         scheduler.start()
-        scheduler.add_job(id='owl-auto-clean', func=auto_clean_container, trigger="interval", seconds=5)
+        scheduler.add_job(id='container-runtime-auto-clean', func=auto_clean_container, trigger="interval", seconds=5)
 
-        print("[CTFd Owl]Started successfully")
+        print("[Container Runtime] Started successfully")
     except IOError:
         pass

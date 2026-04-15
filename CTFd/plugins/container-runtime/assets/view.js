@@ -28,7 +28,7 @@ function stopShowAuto () {
 
 function loadInfo () {
     var challenge_id = parseInt($('#challenge-id').val());
-    var url = "/plugins/ctfd-owl/container?challenge_id=" + challenge_id;
+    var url = "/plugins/container-runtime/container?challenge_id=" + challenge_id;
 
     var params = {
     };
@@ -53,32 +53,32 @@ function loadInfo () {
     }).then(function (response) {
         console.log(response);
         if (response.success === false) {
-            $('#owl-panel').html(
+            $('#instance-panel').html(
                     '<h5 class="card-title">Error</h5>' +
-                    '<h6 class="card-subtitle mb-2 text-muted" id="owl-challenge-count-down">' + response.msg + '</h6>'
+                    '<h6 class="card-subtitle mb-2 text-muted" id="instance-challenge-count-down">' + response.msg + '</h6>'
             );
         }
         else if(response.remaining_time === undefined) {
-            $('#owl-panel').html(
+            $('#instance-panel').html(
                     '<h5 class="card-title">Instance Info</h5>' +
-                    '<button type="button" class="btn btn-primary card-link" id="owl-button-boot" onclick="window.challenge.boot()">Launch an instance</button>'
+                    '<button type="button" class="btn btn-primary card-link" id="instance-button-boot" onclick="window.challenge.boot()">Launch an instance</button>'
             );
         } else {
             if(response.type === 'http') {
-                $('#owl-panel').html(
+                $('#instance-panel').html(
                     '<h5 class="card-title">Instance Info</h5>' +
-                    '<h6 class="card-subtitle mb-2 text-muted" id="owl-challenge-count-down">Remaining Time: ' + response.remaining_time + 's</h6>' +
+                    '<h6 class="card-subtitle mb-2 text-muted" id="instance-challenge-count-down">Remaining Time: ' + response.remaining_time + 's</h6>' +
                     '<p class="card-text">http://' + response.domain + '</p>' +
-                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="owl-button-destroy" onclick="window.challenge.destroy()">Destroy this instance</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="instance-button-destroy" onclick="window.challenge.destroy()">Destroy this instance</button>' +
                     '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.challenge.renew()">Expired this instance</button>'
                 );
             } else {
-                $('#owl-panel').html(
+                $('#instance-panel').html(
                     '<h5 class="card-title">Instance Info</h5>' +
-                    '<h6 class="card-subtitle mb-2 text-muted" id="owl-challenge-count-down">Remaining Time: ' + response.remaining_time + 's</h6>' +
+                    '<h6 class="card-subtitle mb-2 text-muted" id="instance-challenge-count-down">Remaining Time: ' + response.remaining_time + 's</h6>' +
                     '<p class="card-text">' + response.ip + ':' + response.port + '</p>' +
-                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="owl-button-destroy" onclick="window.challenge.destroy()">Destroy this instance</button>' +
-                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="owl-button-renew" onclick="window.challenge.renew()">Renew this instance</button>'
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="instance-button-destroy" onclick="window.challenge.destroy()">Destroy this instance</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" id="instance-button-renew" onclick="window.challenge.renew()">Renew this instance</button>'
                 );
             }
 
@@ -89,9 +89,9 @@ function loadInfo () {
 
 
             function showAuto(){
-                const origin = $('#owl-challenge-count-down')[0].innerHTML;
+                const origin = $('#instance-challenge-count-down')[0].innerHTML;
                 const second = parseInt(origin.split(": ")[1].split('s')[0]) - 1;
-                $('#owl-challenge-count-down')[0].innerHTML = 'Remaining Time: ' + second + 's';
+                $('#instance-challenge-count-down')[0].innerHTML = 'Remaining Time: ' + second + 's';
                 if(second < 0) {
                     loadInfo();
                 }
@@ -103,10 +103,10 @@ function loadInfo () {
 
 window.challenge.destroy = function() {
     var challenge_id = parseInt($('#challenge-id').val());
-    var url = "/plugins/ctfd-owl/container?challenge_id=" + challenge_id;
+    var url = "/plugins/container-runtime/container?challenge_id=" + challenge_id;
 
-    $('#owl-button-destroy')[0].innerHTML = "Waiting...";
-    $('#owl-button-destroy')[0].disabled = true;
+    $('#instance-button-destroy')[0].innerHTML = "Waiting...";
+    $('#instance-button-destroy')[0].disabled = true;
 
     var params = {
     };
@@ -139,8 +139,8 @@ window.challenge.destroy = function() {
             });
             stopShowAuto();
         } else {
-            $('#owl-button-destroy')[0].innerHTML = "Destroy this instance";
-            $('#owl-button-destroy')[0].disabled = false;
+            $('#instance-button-destroy')[0].innerHTML = "Destroy this instance";
+            $('#instance-button-destroy')[0].disabled = false;
             ezal({
                 title: "Fail",
                 body: response.msg,
@@ -152,10 +152,10 @@ window.challenge.destroy = function() {
 
 window.challenge.renew = function() {
     var challenge_id = parseInt($('#challenge-id').val());
-    var url = "/plugins/ctfd-owl/container?challenge_id=" + challenge_id;
+    var url = "/plugins/container-runtime/container?challenge_id=" + challenge_id;
 
-    $('#owl-button-renew')[0].innerHTML = "Waiting...";
-    $('#owl-button-renew')[0].disabled = true;
+    $('#instance-button-renew')[0].innerHTML = "Waiting...";
+    $('#instance-button-renew')[0].disabled = true;
 
     var params = {
     };
@@ -187,8 +187,8 @@ window.challenge.renew = function() {
                 button: "OK"
             });
         } else {
-            $('#owl-button-renew')[0].innerHTML = "Renew this instance";
-            $('#owl-button-renew')[0].disabled = false;
+            $('#instance-button-renew')[0].innerHTML = "Renew this instance";
+            $('#instance-button-renew')[0].disabled = false;
             ezal({
                 title: "Fail",
                 body: response.msg,
@@ -200,10 +200,10 @@ window.challenge.renew = function() {
 
 window.challenge.boot = function () {
     var challenge_id = parseInt($('#challenge-id').val());
-    var url = "/plugins/ctfd-owl/container?challenge_id=" + challenge_id;
+    var url = "/plugins/container-runtime/container?challenge_id=" + challenge_id;
 
-    $('#owl-button-boot')[0].innerHTML = "Waiting...";
-    $('#owl-button-boot')[0].disabled = true;
+    $('#instance-button-boot')[0].innerHTML = "Waiting...";
+    $('#instance-button-boot')[0].disabled = true;
 
     var params = {
     };
@@ -235,8 +235,8 @@ window.challenge.boot = function () {
                 button: "OK"
             });
         } else {
-            $('#owl-button-boot')[0].innerHTML = "Launch an instance";
-            $('#owl-button-boot')[0].disabled = false;
+            $('#instance-button-boot')[0].innerHTML = "Launch an instance";
+            $('#instance-button-boot')[0].disabled = false;
             ezal({
                 title: "Fail",
                 body: response.msg,

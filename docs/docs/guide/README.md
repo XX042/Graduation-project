@@ -1,96 +1,53 @@
-## What is H1ve
-An **Easy** / **Quick** / **Cheap** Integrated Platform
+## What is XXCTF
+An adaptable competition platform
 
-H1ve是一款基于 CTFd 深度定制的比赛平台，当前开源版本聚焦解题赛能力。其中，Web 和 Pwn 题型支持独立题目容器及动态 Flag 防作弊。
+XXCTF 是一个面向训练赛、教学赛与小型攻防演练场景的竞赛平台。仓库内包含题目管理、排行榜、通知、队伍模式，以及容器实例型题目扩展能力。
 
-## How to use
-
-```bash
-git clone https://github.com/D0g3-Lab/H1ve.git
-cd H1ve
-```
-
-### Local Development Mode
+## Quick Start
 
 ```bash
-docker-compose -f single.yml up
+git clone <your-repository-url>
+cd <project-directory>
+docker compose -f single.yml up --build
 ```
 
-默认通过 `http://127.0.0.1:8000/` 访问 CTFd。
-本地开发编排不再包含 Nginx，也不提供 HTTPS 与域名入口；宿主机 `80` 端口保留给 FRP 相关插件调试。
+默认通过 `http://127.0.0.1:8000/` 访问平台。
+本地开发编排不包含 Nginx，也不提供 HTTPS 与域名入口；宿主机 `80` 端口保留给 FRP 相关插件调试。
 
-Know more on the [wiki](https://github.com/D0g3-Lab/H1ve/wiki)
+## Plugins
 
-### Plugins Settings
-
-[CTFd-Owl](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd-owl)
-
+- [容器实例插件](./container-runtime.md)
 
 ## Architecture
-![](./imgs/H1ve-Main_shrink.png)
+![](./imgs/platform-architecture.png)
 
-## Open Source Schedule
+## Feature Snapshot
 
-* :white_check_mark: [解题赛CTFd版](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd-owl)  
-*  UI改版（前后端分离）
-*  一体化自研版（待定）
-*  银河麒麟版（待定）
+- 题目、用户、队伍与通知的基础平台能力
+- 容器实例型题目扩展与动态环境入口
+- FRP 调试网络与本地开发编排
+- 可替换的主题与静态资源目录
 
-一体化自研版基于Flask、Docker、d3.JS、layui编写，但由于前端框架layui为付费开发框架，不宜开源，目前仅在内部使用。
-
-## Live Demo
-
-### 解题赛CTFd版
-https://ctf.d0g3.cn
-
-https://ctf.dao.ge (备用)
+## Preview
 
 **平台首页**
 
-![](./imgs/H1ve-Demo-index_shrink.png)
+![](./imgs/platform-home.png)
 
-**CTF Challenge**
+**题目页**
 
-![](./imgs/H1ve-Demo-CTF_shrink.png)
-
-基于CTFd进行二次开发，在保留CTFd稳定性的情况下，提供优化版前端界面，队伍隔离容器，动态Flag机制。
-
-### 一体化自研版
-
-**初始化比赛信息** 
-
-![](./imgs/ADA-config.jpg)
-
-**排行榜** 
-
-![](./imgs/ADA-scorelist.jpg)
-
-### 银河麒麟版
-
-**编译界面** 
-
-![](./imgs/ADA-compile.jpg)
+![](./imgs/platform-challenges.png)
 
 ## Project Vision
-该平台设计的初衷，是为网安人才培养领域提供一个低成本、高成效的教学平台。希望通过线上解题、线下ADA赛制自动化部署流程，降低比赛举办难度。
 
-希望能为新晋CTF战队提供简单易用的训练平台，并将更丰富的实战体验引进大学、中学课堂，引导网安科班生建立兴趣，降低攻防技术的学习成本，进而逐步精进自身的网络安全实战技术。 
+该平台面向网络安全教学、训练营与内部比赛场景，目标是提供一套易部署、易维护、可扩展的竞赛基础设施。
 
-### Bugs Bounty Plan
-若在使用过程中发现了平台Bug，欢迎提交Issue，我们会尽快修复。
-贡献者ID将被加入平台的贡献者荣誉列表。
-并有机会获得D0g3年度纪念礼品(定制T恤、感谢Logo银贴等)
+平台支持将线上解题、容器实例和赛时资源管理整合进统一入口，降低比赛组织与环境交付成本。
 
-### Suggestions Bounty Plan
-如果有哪些有助于“项目愿景”实现的意见和建议，欢迎提交Issue，或在“道格安全”官方微信公众号中留言。
-重大可行建议贡献者的ID将被加入平台贡献者荣誉列表。
+## Feedback
 
-## Copyright Affirm
-本项目遵循[Apache License 2.0](https://github.com/D0g3-Lab/H1ve/blob/master/LICENSE)开源许可
+若在使用过程中发现问题，欢迎整理复现步骤、环境信息和日志后提交 Issue。
 
-各大高校、安全团队、技术爱好者可随意使用该平台作为训练平台或举办内部训练赛，欢迎使用该平台进行公益性技术分享。
+## License Notice
 
-但不允许在未经许可的情况下，使用该平台代码开展商业培训、商业比赛、产品销售。尤其禁止恶意更换平台Logo及界面，开展任何营利性行为。
-
-一经发现，使用者ID、相关商业机构名称将被挂在Github项目“抄袭者列表”。
-同时D0g3，保留追究其法律责任的权力。
+本仓库保留原始开源组件的许可证与必要 notices。实际授权与归属信息请以仓库内的 `LICENSE` 及相关第三方说明为准。

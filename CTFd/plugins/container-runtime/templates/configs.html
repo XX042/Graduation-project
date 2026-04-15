@@ -3,7 +3,7 @@
 {% block content %}
 <div class="jumbotron">
 	<div class="container">
-		<h1>CTFd Owl Configuration</h1>
+		<h1>Container Runtime Configuration</h1>
 	</div>
 </div>
 <div class="container">
@@ -17,7 +17,7 @@
 					<a class="nav-link rounded-0" href="#frp" role="tab" data-toggle="tab">FRP Settings</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link rounded-0" href="/plugins/ctfd-owl/admin/containers">Containers</a>
+					<a class="nav-link rounded-0" href="/plugins/container-runtime/admin/containers">Containers</a>
 				</li>
 			</ul>
 		</div>
@@ -44,7 +44,7 @@
 {% block scripts %}
 <script>
   function update_configs(obj) {
-          var target = "/plugins/ctfd-owl/admin/settings";
+          var target = "/plugins/container-runtime/admin/settings";
           var method = "PATCH";
 
           var params = {};
