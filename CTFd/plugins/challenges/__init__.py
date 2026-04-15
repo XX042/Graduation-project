@@ -188,6 +188,17 @@ class CTFdStandardChallenge(BaseChallenge):
         db.session.close()
 
 
+class RemovedAwdChallenge(CTFdStandardChallenge):
+    name = "removed"
+
+    @staticmethod
+    def attempt(challenge, request):
+        return False, "This challenge type has been removed"
+
+
+REMOVED_CHALLENGE_CLASSES = {"ada_challenge": RemovedAwdChallenge}
+
+
 def get_chal_class(class_id):
     """
     Utility function used to get the corresponding class from a class ID.
@@ -195,9 +206,9 @@ def get_chal_class(class_id):
     :param class_id: String representing the class ID
     :return: Challenge class
     """
-    cls = CHALLENGE_CLASSES.get(class_id)
+    cls = CHALLENGE_CLASSES.get(class_id) or REMOVED_CHALLENGE_CLASSES.get(class_id)
     if cls is None:
-        raise KeyError
+        raise KeyError(class_id)
     return cls
 
 

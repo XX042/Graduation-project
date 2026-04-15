@@ -1,9 +1,7 @@
 ## What is H1ve
 An **Easy** / **Quick** / **Cheap** Integrated Platform
 
-H1ve是一款自研CTF平台，同时具备解题、攻防对抗模式。其中，解题赛部分对Web和Pwn题型，支持独立题目容器及动态Flag防作弊。攻防对抗赛部分支持AWD一键部署，并配备炫酷地可视化战况界面。
-
-![](./imgs/H1ve-Demo-AWD_shrink.png)
+H1ve是一款基于 CTFd 深度定制的比赛平台，当前开源版本聚焦解题赛能力。其中，Web 和 Pwn 题型支持独立题目容器及动态 Flag 防作弊。
 
 ## How to use
 
@@ -27,8 +25,6 @@ Know more on the [wiki](https://github.com/D0g3-Lab/H1ve/wiki)
 
 [CTFd-Owl](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd-owl)
 
-[CTFd-Glowworm](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd_glowworm)
-
 
 ## Architecture
 ![](./imgs/H1ve-Main_shrink.png)
@@ -36,13 +32,11 @@ Know more on the [wiki](https://github.com/D0g3-Lab/H1ve/wiki)
 ## Open Source Schedule
 
 * :white_check_mark: [解题赛CTFd版](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd-owl)  
-* :white_check_mark: [攻防对抗赛CTFd版](https://github.com/D0g3-Lab/H1ve/tree/master/CTFd/plugins/ctfd_glowworm)
 *  UI改版（前后端分离）
-*  大屏实时战况页面（待定）
 *  一体化自研版（待定）
 *  银河麒麟版（待定）
 
-一体化自研版基于Flask、Docker、d3.JS、layui编写，已应用到数次AWD训练赛中，但由于前端框架layui为付费开发框架，不宜开源，目前仅在内部使用。
+一体化自研版基于Flask、Docker、d3.JS、layui编写，但由于前端框架layui为付费开发框架，不宜开源，目前仅在内部使用。
 
 ## Live Demo
 
@@ -60,14 +54,6 @@ https://ctf.dao.ge (备用)
 ![](./imgs/H1ve-Demo-CTF_shrink.png)
 
 基于CTFd进行二次开发，在保留CTFd稳定性的情况下，提供优化版前端界面，队伍隔离容器，动态Flag机制。
-
-### 攻防对抗赛CTFd版
-
-**AWD Challenge** 
-
-![](./imgs/H1ve-Demo-AWD_shrink.png)
-
-![](./imgs/H1ve-Demo-AWD-Scoreboard_shrink.png)
 
 ### 一体化自研版
 
@@ -88,7 +74,7 @@ https://ctf.dao.ge (备用)
 ## Project Vision
 该平台设计的初衷，是为网安人才培养领域提供一个低成本、高成效的教学平台。希望通过线上解题、线下ADA赛制自动化部署流程，降低比赛举办难度。
 
-希望能为新晋CTF战队提供简单易用的训练平台，并希望通过AWD，将攻防对抗体验引进大学、中学课堂，引导网安科班生建立兴趣，降低攻防技术的学习成本，进而逐步精进自身的网络安全实战技术。 
+希望能为新晋CTF战队提供简单易用的训练平台，并将更丰富的实战体验引进大学、中学课堂，引导网安科班生建立兴趣，降低攻防技术的学习成本，进而逐步精进自身的网络安全实战技术。 
 
 ### Bugs Bounty Plan
 若在使用过程中发现了平台Bug，欢迎提交Issue，我们会尽快修复。
