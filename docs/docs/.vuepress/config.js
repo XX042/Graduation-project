@@ -8,8 +8,8 @@ module.exports = {
           {
               text: '插件',
               items: [
-                { text: 'CTFd-Owl', link: '/guide/ctfd-owl'},
-                { text: 'CTFd-Glowworm', link: '/guide/ctfd-glowworm'}
+                { text: 'CTF-Owl', link: '/guide/ctf-owl'},
+                { text: 'CTF-Glowworm', link: '/guide/ctf-glowworm'}
               ]
             }
         ],
@@ -29,8 +29,8 @@ module.exports = {
               collapsable: false, // 可选的, 默认值是 true,
               sidebarDepth: 2,    // 可选的, 默认值是 1
               children: [
-                '/guide/ctfd-owl',
-                '/guide/ctfd-glowworm'
+                '/guide/ctf-owl',
+                '/guide/ctf-glowworm'
               ]
           }
       ],

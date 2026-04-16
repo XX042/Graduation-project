@@ -7,8 +7,8 @@ import random
 import sys
 import argparse
 
-from CTFd import create_app
-from CTFd.models import Users, Teams, Challenges, Flags, Awards, ChallengeFiles, Fails, Solves
+from CTF import create_app
+from CTF.models import Users, Teams, Challenges, Flags, Awards, ChallengeFiles, Fails, Solves
 
 parser = argparse.ArgumentParser()
 

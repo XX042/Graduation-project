@@ -2,31 +2,31 @@
 
 ## 1. 仓库定位
 
-本仓库是一个基于 Flask 的 CTFd 定制项目，核心目标不是只维护一个原版题库平台，而是在 CTFd 主体能力之上扩展动态题型、容器靶机、阿里云实例、攻防环境、FRP 转发、自定义主题与运维部署能力。
+本仓库是一个基于 Flask 的 CTF 定制项目，核心目标不是只维护一个原版题库平台，而是在 CTF 主体能力之上扩展动态题型、容器靶机、阿里云实例、攻防环境、FRP 转发、自定义主题与运维部署能力。
 
 在阅读或修改代码时，应优先判断当前需求属于哪一层：
 
 | 层级 | 主要位置 | 作用说明 | 典型实现 |
 | --- | --- | --- | --- |
-| 应用入口层 | `CTFd/__init__.py` | 创建 Flask App、初始化数据库/缓存/模板/插件、注册蓝图与错误处理器 | `create_app()`、`ThemeLoader`、`CTFdFlask` |
-| 页面路由层 | `CTFd/views.py`、`CTFd/auth.py`、`CTFd/challenges.py`、`CTFd/teams.py`、`CTFd/users.py`、`CTFd/scoreboard.py` | 面向用户页面的 Web 路由与页面渲染 | 登录注册、首页、题目页、战队页、用户页、排行榜 |
-| 管理后台层 | `CTFd/admin/` | 管理员配置、题目管理、用户与战队管理、导入导出、统计面板 | `admin/__init__.py` 与各子模块 |
-| API 层 | `CTFd/api/` | 提供 `/api/v1/*` REST 接口，供前端异步请求与插件对接 | `flask_restplus` 命名空间注册 |
-| 数据模型层 | `CTFd/models/__init__.py` | 定义核心 ORM 模型、关系、积分与排名相关属性方法 | `Users`、`Teams`、`Challenges`、`Solves` 等 |
-| 通用能力层 | `CTFd/utils/` | 封装配置、鉴权、时间、可见性、上传、积分、初始化、日志等横切逻辑 | `utils/config`、`utils/scores`、`utils/security` |
-| 插件扩展层 | `CTFd/plugins/` | 注册题型、Flag 校验器、自定义动态靶机与比赛环境扩展 | `dynamic_challenges`、`container-runtime`、`aliyun-instance`、`ctfd_glowworm` |
-| 主题与静态资源层 | `CTFd/themes/` | 用户端与后台模板、样式、资源文件 | `core`、`xxctf-theme`、`admin` |
+| 应用入口层 | `CTF/__init__.py` | 创建 Flask App、初始化数据库/缓存/模板/插件、注册蓝图与错误处理器 | `create_app()`、`ThemeLoader`、`CTFFlask` |
+| 页面路由层 | `CTF/views.py`、`CTF/auth.py`、`CTF/challenges.py`、`CTF/teams.py`、`CTF/users.py`、`CTF/scoreboard.py` | 面向用户页面的 Web 路由与页面渲染 | 登录注册、首页、题目页、战队页、用户页、排行榜 |
+| 管理后台层 | `CTF/admin/` | 管理员配置、题目管理、用户与战队管理、导入导出、统计面板 | `admin/__init__.py` 与各子模块 |
+| API 层 | `CTF/api/` | 提供 `/api/v1/*` REST 接口，供前端异步请求与插件对接 | `flask_restplus` 命名空间注册 |
+| 数据模型层 | `CTF/models/__init__.py` | 定义核心 ORM 模型、关系、积分与排名相关属性方法 | `Users`、`Teams`、`Challenges`、`Solves` 等 |
+| 通用能力层 | `CTF/utils/` | 封装配置、鉴权、时间、可见性、上传、积分、初始化、日志等横切逻辑 | `utils/config`、`utils/scores`、`utils/security` |
+| 插件扩展层 | `CTF/plugins/` | 注册题型、Flag 校验器、自定义动态靶机与比赛环境扩展 | `dynamic_challenges`、`container-runtime`、`aliyun-instance`、`glowworm-runtime` |
+| 主题与静态资源层 | `CTF/themes/` | 用户端与后台模板、样式、资源文件 | `core`、`xxctf-theme`、`admin` |
 | 迁移与部署层 | `migrations/`、`single.yml`、`Dockerfile`、`docker-entrypoint.sh`、`frp/` | 数据库迁移、容器部署、服务启动、FRP 配置 | Alembic、Docker Compose、FRP 配置文件 |
 
 ---
 
 ## 2. 启动链路与初始化顺序
 
-理解 `CTFd/__init__.py` 的初始化顺序非常重要，因为大部分系统行为都在这里接线：
+理解 `CTF/__init__.py` 的初始化顺序非常重要，因为大部分系统行为都在这里接线：
 
 | 顺序 | 实现位置 | 功能 |
 | --- | --- | --- |
-| 1 | `CTFdFlask` / `CTFdRequest` | 自定义 Flask 实例、Jinja 沙箱环境、缓存会话、请求路径行为 |
+| 1 | `CTFFlask` / `CTFRequest` | 自定义 Flask 实例、Jinja 沙箱环境、缓存会话、请求路径行为 |
 | 2 | `app.config.from_object(...)` | 加载 Flask 配置 |
 | 3 | `ThemeLoader` | 根据 `ctf_theme` 动态切换主题模板目录，后台模板单独走 `admin/templates` |
 | 4 | `create_database()` + `db.init_app()` + `migrations.init_app()` | 创建数据库连接、初始化 SQLAlchemy 与 Alembic |
@@ -51,49 +51,49 @@
 
 | 模块 | 主要职责 | 关键实现 |
 | --- | --- | --- |
-| `CTFd/views.py` | 提供站点公共页面与系统基础路由 | `/setup` 首次初始化；`/` 与 `/<path:route>` 渲染自定义页面；`/files/*` 控制题目附件下载权限；`/themes/*` 提供主题静态资源 |
-| `CTFd/auth.py` | 认证与账号生命周期 | 用户名注册、用户名登录、OAuth 登录/回调、注销，以及兼容保留的确认/重置路由 |
-| `CTFd/challenges.py` | 题目列表页入口 | 仅负责渲染题目页壳子，具体题目数据依赖前端再请求 API；同时校验比赛时间、访问可见性与队伍状态 |
-| `CTFd/scoreboard.py` | 排行榜页入口 | 调用 `utils.scores.get_standings()` 获取排名，并使用缓存降低查询压力 |
-| `CTFd/teams.py` | 战队模式页面 | 队伍列表、加入队伍、创建队伍、私有队伍页、公开队伍详情页 |
-| `CTFd/users.py` | 用户模式页面 | 用户列表、个人主页、公开资料页 |
-| `CTFd/errors.py` | 错误页处理 | 404/403/500/502 页面渲染 |
-| `CTFd/events/` | 事件流相关蓝图与逻辑 | 与事件通知或事件总线集成相关 |
+| `CTF/views.py` | 提供站点公共页面与系统基础路由 | `/setup` 首次初始化；`/` 与 `/<path:route>` 渲染自定义页面；`/files/*` 控制题目附件下载权限；`/themes/*` 提供主题静态资源 |
+| `CTF/auth.py` | 认证与账号生命周期 | 用户名注册、用户名登录、OAuth 登录/回调、注销，以及兼容保留的确认/重置路由 |
+| `CTF/challenges.py` | 题目列表页入口 | 仅负责渲染题目页壳子，具体题目数据依赖前端再请求 API；同时校验比赛时间、访问可见性与队伍状态 |
+| `CTF/scoreboard.py` | 排行榜页入口 | 调用 `utils.scores.get_standings()` 获取排名，并使用缓存降低查询压力 |
+| `CTF/teams.py` | 战队模式页面 | 队伍列表、加入队伍、创建队伍、私有队伍页、公开队伍详情页 |
+| `CTF/users.py` | 用户模式页面 | 用户列表、个人主页、公开资料页 |
+| `CTF/errors.py` | 错误页处理 | 404/403/500/502 页面渲染 |
+| `CTF/events/` | 事件流相关蓝图与逻辑 | 与事件通知或事件总线集成相关 |
 
 ### 3.2 管理后台模块
 
-`CTFd/admin/__init__.py` 负责注册后台总蓝图，并导入各后台子模块。后台的职责不是单一“配置页面”，而是整个运营控制面。
+`CTF/admin/__init__.py` 负责注册后台总蓝图，并导入各后台子模块。后台的职责不是单一“配置页面”，而是整个运营控制面。
 
 | 模块 | 功能重点 | 常见修改场景 |
 | --- | --- | --- |
-| `CTFd/admin/__init__.py` | 后台首页跳转、插件配置页、导入导出、CSV 导出、系统配置、全站重置 | 增加后台总入口、插件配置项、全局管理功能 |
-| `CTFd/admin/challenges.py` | 题目管理、题型相关后台逻辑 | 新增题目字段、修改题目编辑流程 |
-| `CTFd/admin/users.py` | 用户管理 | 封禁、隐藏、资料管理 |
-| `CTFd/admin/teams.py` | 队伍管理 | 队伍状态、成员归属、封禁 |
-| `CTFd/admin/submissions.py` | 提交记录管理 | 查看解题/错误提交记录 |
-| `CTFd/admin/scoreboard.py` | 排行榜后台展示 | 后台查看冻结前后状态、审计排名 |
-| `CTFd/admin/statistics.py` | 统计视图 | 总览站点运营数据 |
-| `CTFd/admin/pages.py` | 自定义页面管理 | 首页、公告页、静态内容页维护 |
-| `CTFd/admin/notifications.py` | 通知管理 | 站内通知发布与维护 |
+| `CTF/admin/__init__.py` | 后台首页跳转、插件配置页、导入导出、CSV 导出、系统配置、全站重置 | 增加后台总入口、插件配置项、全局管理功能 |
+| `CTF/admin/challenges.py` | 题目管理、题型相关后台逻辑 | 新增题目字段、修改题目编辑流程 |
+| `CTF/admin/users.py` | 用户管理 | 封禁、隐藏、资料管理 |
+| `CTF/admin/teams.py` | 队伍管理 | 队伍状态、成员归属、封禁 |
+| `CTF/admin/submissions.py` | 提交记录管理 | 查看解题/错误提交记录 |
+| `CTF/admin/scoreboard.py` | 排行榜后台展示 | 后台查看冻结前后状态、审计排名 |
+| `CTF/admin/statistics.py` | 统计视图 | 总览站点运营数据 |
+| `CTF/admin/pages.py` | 自定义页面管理 | 首页、公告页、静态内容页维护 |
+| `CTF/admin/notifications.py` | 通知管理 | 站内通知发布与维护 |
 
 ---
 
 ## 4. API 结构
 
-`CTFd/api/__init__.py` 将所有 v1 接口挂载到 `/api/v1`。该层通常承担前端异步请求、插件读取/写入题目数据、排行榜数据拉取等职责。
+`CTF/api/__init__.py` 将所有 v1 接口挂载到 `/api/v1`。该层通常承担前端异步请求、插件读取/写入题目数据、排行榜数据拉取等职责。
 
 | 位置 | 作用 |
 | --- | --- |
-| `CTFd/api/__init__.py` | 创建 `api` 蓝图并注册命名空间 |
-| `CTFd/api/v1/challenges.py` | 题目列表、题目详情、题目提交等接口 |
-| `CTFd/api/v1/scoreboard.py` | 排行榜数据接口 |
-| `CTFd/api/v1/users.py` / `teams.py` | 用户/队伍信息接口 |
-| `CTFd/api/v1/submissions.py` | 提交记录接口 |
-| `CTFd/api/v1/files.py` | 文件相关接口 |
-| `CTFd/api/v1/config.py` | 配置读取接口 |
-| `CTFd/api/v1/notifications.py` | 通知接口 |
-| `CTFd/api/v1/pages.py` | 页面内容接口 |
-| `CTFd/api/v1/statistics/` | 统计接口 |
+| `CTF/api/__init__.py` | 创建 `api` 蓝图并注册命名空间 |
+| `CTF/api/v1/challenges.py` | 题目列表、题目详情、题目提交等接口 |
+| `CTF/api/v1/scoreboard.py` | 排行榜数据接口 |
+| `CTF/api/v1/users.py` / `teams.py` | 用户/队伍信息接口 |
+| `CTF/api/v1/submissions.py` | 提交记录接口 |
+| `CTF/api/v1/files.py` | 文件相关接口 |
+| `CTF/api/v1/config.py` | 配置读取接口 |
+| `CTF/api/v1/notifications.py` | 通知接口 |
+| `CTF/api/v1/pages.py` | 页面内容接口 |
+| `CTF/api/v1/statistics/` | 统计接口 |
 
 如果一个需求是“页面展示错了”，先区分问题在模板层还是 API 数据层；很多用户页实际上只是壳，真正数据来自 `/api/v1/*`。
 
@@ -101,7 +101,7 @@
 
 ## 5. 数据模型与核心业务对象
 
-核心数据模型集中在 `CTFd/models/__init__.py`，既包含表结构，也包含很多业务方法，不只是纯 ORM 定义。
+核心数据模型集中在 `CTF/models/__init__.py`，既包含表结构，也包含很多业务方法，不只是纯 ORM 定义。
 
 | 模型 | 作用 | 关键实现细节 |
 | --- | --- | --- |
@@ -135,38 +135,38 @@
 
 ## 6. `utils` 通用能力层
 
-`CTFd/utils/` 是这个项目最重要的横切层。涉及权限、配置、缓存、时间、上传、模板注入时，优先在这里找，而不是直接在路由里硬写。
+`CTF/utils/` 是这个项目最重要的横切层。涉及权限、配置、缓存、时间、上传、模板注入时，优先在这里找，而不是直接在路由里硬写。
 
 | 目录/文件 | 功能 | 实现重点 |
 | --- | --- | --- |
-| `CTFd/utils/__init__.py` | 配置读写与 Markdown 能力 | `get_config()` 带缓存；`set_config()` 写库并清缓存 |
-| `CTFd/utils/config/__init__.py` | 配置派生逻辑 | 用户模式、主题名、比赛名、是否完成初始化 |
-| `CTFd/utils/config/pages.py` | 页面读取逻辑 | 自定义页面获取 |
-| `CTFd/utils/config/visibility.py` | 页面/题目/分数可见性 | 控制注册页、题目页、排行榜、账户页是否开放 |
-| `CTFd/utils/initialization/__init__.py` | 应用初始化与请求处理链 | 模板全局、日志初始化、事件初始化、CSRF、访问跟踪、安装检查 |
-| `CTFd/utils/security/auth.py` | Session 登录态 | `login_user()` / `logout_user()` |
-| `CTFd/utils/security/csrf.py` | CSRF nonce | 所有写请求校验依赖这里 |
-| `CTFd/utils/security/signing.py` | 签名与反序列化 | 兼容路由参数与下载 token 等场景使用 |
-| `CTFd/utils/security/passwords.py` | 密码相关安全策略 | 密码长度、复杂度等逻辑可能在此扩展 |
-| `CTFd/utils/scores/__init__.py` | 排名与积分聚合 | 通过 `Solves + Awards` 联合计算排名，支持冻结榜 |
-| `CTFd/utils/uploads/__init__.py` | 文件上传/删除入口 | 根据 `UPLOAD_PROVIDER` 选择本地或 S3 上传器 |
-| `CTFd/utils/uploads/uploaders.py` | 上传器实现 | `FilesystemUploader` 与 `S3Uploader` |
-| `CTFd/utils/decorators/` | 各类路由装饰器 | 管理员校验、登录校验、频率限制、比赛时间限制、队伍模式限制 |
-| `CTFd/utils/modes/` | 用户模式与战队模式抽象 | 决定积分主体和账户 URL 生成方式 |
-| `CTFd/utils/user/` | 当前用户、当前队伍、IP 等上下文 | 页面权限和提交流程广泛依赖 |
-| `CTFd/utils/events/` | 事件管理器 | Redis / 本地事件实现切换 |
-| `CTFd/utils/logging/` | 业务日志输出 | 登录、注册、提交等日志 |
-| `CTFd/utils/migrations/` | 迁移辅助 | 创建数据库、版本标记等 |
-| `CTFd/utils/validators/` | 表单与输入校验 | 安全 URL、国家代码等 |
-| `CTFd/utils/dates/` | 时间相关工具 | 比赛开始/结束/暂停/冻结判断 |
+| `CTF/utils/__init__.py` | 配置读写与 Markdown 能力 | `get_config()` 带缓存；`set_config()` 写库并清缓存 |
+| `CTF/utils/config/__init__.py` | 配置派生逻辑 | 用户模式、主题名、比赛名、是否完成初始化 |
+| `CTF/utils/config/pages.py` | 页面读取逻辑 | 自定义页面获取 |
+| `CTF/utils/config/visibility.py` | 页面/题目/分数可见性 | 控制注册页、题目页、排行榜、账户页是否开放 |
+| `CTF/utils/initialization/__init__.py` | 应用初始化与请求处理链 | 模板全局、日志初始化、事件初始化、CSRF、访问跟踪、安装检查 |
+| `CTF/utils/security/auth.py` | Session 登录态 | `login_user()` / `logout_user()` |
+| `CTF/utils/security/csrf.py` | CSRF nonce | 所有写请求校验依赖这里 |
+| `CTF/utils/security/signing.py` | 签名与反序列化 | 兼容路由参数与下载 token 等场景使用 |
+| `CTF/utils/security/passwords.py` | 密码相关安全策略 | 密码长度、复杂度等逻辑可能在此扩展 |
+| `CTF/utils/scores/__init__.py` | 排名与积分聚合 | 通过 `Solves + Awards` 联合计算排名，支持冻结榜 |
+| `CTF/utils/uploads/__init__.py` | 文件上传/删除入口 | 根据 `UPLOAD_PROVIDER` 选择本地或 S3 上传器 |
+| `CTF/utils/uploads/uploaders.py` | 上传器实现 | `FilesystemUploader` 与 `S3Uploader` |
+| `CTF/utils/decorators/` | 各类路由装饰器 | 管理员校验、登录校验、频率限制、比赛时间限制、队伍模式限制 |
+| `CTF/utils/modes/` | 用户模式与战队模式抽象 | 决定积分主体和账户 URL 生成方式 |
+| `CTF/utils/user/` | 当前用户、当前队伍、IP 等上下文 | 页面权限和提交流程广泛依赖 |
+| `CTF/utils/events/` | 事件管理器 | Redis / 本地事件实现切换 |
+| `CTF/utils/logging/` | 业务日志输出 | 登录、注册、提交等日志 |
+| `CTF/utils/migrations/` | 迁移辅助 | 创建数据库、版本标记等 |
+| `CTF/utils/validators/` | 表单与输入校验 | 安全 URL、国家代码等 |
+| `CTF/utils/dates/` | 时间相关工具 | 比赛开始/结束/暂停/冻结判断 |
 
 ---
 
 ## 7. 插件系统与自定义扩展
 
-插件通过 `CTFd/plugins/__init__.py` 的 `init_plugins(app)` 自动扫描并调用每个插件的 `load(app)`。这意味着：
+插件通过 `CTF/plugins/__init__.py` 的 `init_plugins(app)` 自动扫描并调用每个插件的 `load(app)`。这意味着：
 
-1. 只要目录在 `CTFd/plugins/` 下且满足插件结构，就会被自动加载。
+1. 只要目录在 `CTF/plugins/` 下且满足插件结构，就会被自动加载。
 2. 插件可以注册静态资源、蓝图、菜单、题型、Flag 类型。
 3. 插件问题经常影响启动流程，因为 `create_app()` 最后会统一加载插件。
 
@@ -174,18 +174,18 @@
 
 | 插件 | 作用 | 关键实现 |
 | --- | --- | --- |
-| `CTFd/plugins/challenges/` | 标准题型插件 | 定义 `BaseChallenge` 与 `CTFdStandardChallenge`；封装题目创建、读取、更新、删除、判题、正确/错误提交流程 |
-| `CTFd/plugins/flags/` | Flag 比对插件 | 提供 `static` 与 `regex` 两类 Flag 校验器 |
-| `CTFd/plugins/dynamic_challenges/` | 动态分值题型 | 根据解题人数衰减分数，核心是 `DynamicChallenge` 模型与 `DynamicValueChallenge` 题型类 |
+| `CTF/plugins/challenges/` | 标准题型插件 | 定义 `BaseChallenge` 与 `CTFStandardChallenge`；封装题目创建、读取、更新、删除、判题、正确/错误提交流程 |
+| `CTF/plugins/flags/` | Flag 比对插件 | 提供 `static` 与 `regex` 两类 Flag 校验器 |
+| `CTF/plugins/dynamic_challenges/` | 动态分值题型 | 根据解题人数衰减分数，核心是 `DynamicChallenge` 模型与 `DynamicValueChallenge` 题型类 |
 
 ### 7.2 仓库定制插件
 
 | 插件 | 主要功能 | 关键实现特征 |
 | --- | --- | --- |
-| `CTFd/plugins/container-runtime/` | 基于容器/FRP 的动态靶机题型 | 注册 `dynamic_check_docker` 题型；提供管理员配置、容器列表、实例创建/销毁/续期；依赖 `DBUtils`、`ControlUtil`、`FrpUtils` |
-| `CTFd/plugins/aliyun-instance/` | 基于阿里云 ECS 的实例型题目 | 为用户分配云实例；包含实例创建、销毁、续期、自动清理与 FRP 更新等逻辑 |
-| `CTFd/plugins/ctfd_glowworm/` | 攻防赛/轮转环境类扩展 | 管理环境初始化、容器信息、攻击记录、Flag 更新、定时任务、环境编排 |
-| `CTFd/plugins/ctfd-matrix-scoreboard/` | 矩阵式排行榜显示 | 提供额外的排行榜展示样式 |
+| `CTF/plugins/container-runtime/` | 基于容器/FRP 的动态靶机题型 | 注册 `dynamic_check_docker` 题型；提供管理员配置、容器列表、实例创建/销毁/续期；依赖 `DBUtils`、`ControlUtil`、`FrpUtils` |
+| `CTF/plugins/aliyun-instance/` | 基于阿里云 ECS 的实例型题目 | 为用户分配云实例；包含实例创建、销毁、续期、自动清理与 FRP 更新等逻辑 |
+| `CTF/plugins/glowworm-runtime/` | 攻防赛/轮转环境类扩展 | 管理环境初始化、容器信息、攻击记录、Flag 更新、定时任务、环境编排 |
+| `CTF/plugins/matrix-scoreboard/` | 矩阵式排行榜显示 | 提供额外的排行榜展示样式 |
 
 ### 7.3 插件内常见实现分层
 
@@ -211,9 +211,9 @@
 
 | 目录 | 作用 |
 | --- | --- |
-| `CTFd/themes/core/` | 原生主题基础实现 |
-| `CTFd/themes/xxctf-theme/` | 当前项目默认主题；`views.setup()` 会将 `ctf_theme` 默认设置为 `xxctf-theme` |
-| `CTFd/themes/admin/` | 后台模板与静态资源 |
+| `CTF/themes/core/` | 原生主题基础实现 |
+| `CTF/themes/xxctf-theme/` | 当前项目默认主题；`views.setup()` 会将 `ctf_theme` 默认设置为 `xxctf-theme` |
+| `CTF/themes/admin/` | 后台模板与静态资源 |
 
 补充说明：
 
@@ -229,7 +229,7 @@
 | --- | --- |
 | 首页/静态页文案不对 | `Pages` 数据、`views.static_html()`、主题模板 |
 | 题目页框架正常但数据不对 | `/api/v1/challenges` 相关接口与前端脚本 |
-| 后台管理页面异常 | `CTFd/admin/*` + `themes/admin/` |
+| 后台管理页面异常 | `CTF/admin/*` + `themes/admin/` |
 | 插件页面异常 | 对应插件的 `templates/` 与 `assets/` |
 
 ---
@@ -241,7 +241,7 @@
 | `migrations/` | Alembic 迁移脚本 |
 | `manage.py` | 管理命令入口 |
 | `Dockerfile` / `Dockerfile_Basic` | 镜像构建 |
-| `single.yml` | 容器编排，作为本地开发基线，通常包含 CTFd、MariaDB、Redis、FRP 等组件 |
+| `single.yml` | 容器编排，作为本地开发基线，通常包含 CTF、MariaDB、Redis、FRP 等组件 |
 | `docker-entrypoint.sh` | 容器启动前后的初始化逻辑 |
 | `frp/` | FRP 客户端/服务端配置与镜像文件 |
 | `serve.py` / `wsgi.py` | 应用启动入口 |
@@ -252,7 +252,7 @@
 
 | 风险点 | 说明 |
 | --- | --- |
-| 插件依赖外部服务 | `container-runtime`、`aliyun-instance`、`ctfd_glowworm` 可能依赖 Docker、云 API、FRP、定时任务 |
+| 插件依赖外部服务 | `container-runtime`、`aliyun-instance`、`glowworm-runtime` 可能依赖 Docker、云 API、FRP、定时任务 |
 | 路径/代理问题 | `APPLICATION_ROOT`、`REVERSE_PROXY`、`ProxyFix`、FRP 配置会共同影响访问路径 |
 | 数据库迁移 | 新增字段或模型时，不能只改 ORM，不补迁移会导致运行环境不一致 |
 
@@ -266,7 +266,7 @@
 | `make serve` | 启动本地 Flask 开发服务器，默认 `127.0.0.1:4000` |
 | `python manage.py db upgrade` | 执行数据库迁移 |
 | `make lint` | 运行 `flake8`、`black --check`、`prettier --check` |
-| `make test` | 运行 `pytest --cov=CTFd --disable-warnings -n auto` 与 `bandit` |
+| `make test` | 运行 `pytest --cov=CTF --disable-warnings -n auto` 与 `bandit` |
 | `docker compose -f single.yml up --build` | 启动完整本地栈 |
 | `npm --prefix docs run docs:dev` | 启动文档站点开发环境 |
 
@@ -276,14 +276,14 @@
 
 | 场景 | 推荐切入点 |
 | --- | --- |
-| 登录、注册、认证流程问题 | `CTFd/auth.py` + `utils/security` |
-| 题目显示、提交、积分异常 | `CTFd/api/v1/challenges.py`、`plugins/challenges/`、`plugins/dynamic_challenges/`、`models`、`utils/scores` |
-| 排行榜错误 | `CTFd/scoreboard.py`、`utils/scores/__init__.py`、`Users/Teams.get_score()` |
+| 登录、注册、认证流程问题 | `CTF/auth.py` + `utils/security` |
+| 题目显示、提交、积分异常 | `CTF/api/v1/challenges.py`、`plugins/challenges/`、`plugins/dynamic_challenges/`、`models`、`utils/scores` |
+| 排行榜错误 | `CTF/scoreboard.py`、`utils/scores/__init__.py`、`Users/Teams.get_score()` |
 | 页面可见性不符合预期 | `utils/config/visibility.py`、对应装饰器 |
-| 文件下载权限问题 | `CTFd/views.py` 的 `/files/*` 路由 + `utils/uploads` |
-| 队伍相关问题 | `CTFd/teams.py` + `Teams` 模型 + `utils/modes` |
-| 用户资料相关问题 | `CTFd/users.py` + `Users` 模型 |
-| 后台配置未生效 | `CTFd/admin/__init__.py`、`utils.get_config()`、缓存清理逻辑 |
+| 文件下载权限问题 | `CTF/views.py` 的 `/files/*` 路由 + `utils/uploads` |
+| 队伍相关问题 | `CTF/teams.py` + `Teams` 模型 + `utils/modes` |
+| 用户资料相关问题 | `CTF/users.py` + `Users` 模型 |
+| 后台配置未生效 | `CTF/admin/__init__.py`、`utils.get_config()`、缓存清理逻辑 |
 | 插件页面或实例调度问题 | 对应插件的 `__init__.py`、`db_utils.py`、`control_utils.py` |
 
 ---
@@ -326,7 +326,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 禁止提交 | `.ctfd_secret_key`、数据库凭据、FRP 凭据、上传文件、日志、`.data/` 运行时状态 |
+| 禁止提交 | `.ctf_secret_key`、数据库凭据、FRP 凭据、上传文件、日志、`.data/` 运行时状态 |
 | 配置优先级 | 本地覆盖优先使用环境变量，例如 `DATABASE_URL`、`REDIS_URL`、`SECRET_KEY` |
 | 高风险区域 | `docker-entrypoint.sh`、插件中的实例控制逻辑、FRP 配置、上传路径、签名与认证逻辑 |
 
@@ -335,7 +335,7 @@
 | 路径 | 原因 |
 | --- | --- |
 | `docs/node_modules/` | 第三方依赖目录，不应手改 |
-| `CTFd/uploads/`、`CTFd/logs/` | 运行期产物 |
+| `CTF/uploads/`、`CTF/logs/` | 运行期产物 |
 | `.data/` 或其他运行态目录 | 容易污染仓库状态 |
 
 ---

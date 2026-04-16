@@ -1,4 +1,4 @@
-from CTFd import create_app
+from CTF import create_app
 import argparse
 
 parser = argparse.ArgumentParser()

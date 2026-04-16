@@ -5,7 +5,7 @@ Revises: 4e4d5a9ea000
 Create Date: 2019-04-12 00:29:08.021141
 
 """
-from CTFd.models import db
+from CTF.models import db
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.sql import text, table, column, and_

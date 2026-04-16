@@ -10,7 +10,7 @@ services:
     build:
       context: .
       args:
-        - WORKDIR=/opt/CTFd
+        - WORKDIR=/opt/CTF
     image: xxctf-main
     user: root
     restart: always
@@ -19,16 +19,16 @@ services:
       - 8000:4000
     environment:
       - UPLOAD_FOLDER=/var/uploads
-      - DATABASE_URL=mysql+pymysql://root:ctfd@db/ctfd
+      - DATABASE_URL=mysql+pymysql://root:ctf@db/ctf
       - REDIS_URL=redis://cache:6379
       - WORKERS=1
-      - LOG_FOLDER=/var/log/CTFd
-      - ACCESS_LOG=/var/log/CTFd/access.log
-      - ERROR_LOG=/var/log/CTFd/error.log
+      - LOG_FOLDER=/var/log/CTF
+      - ACCESS_LOG=/var/log/CTF/access.log
+      - ERROR_LOG=/var/log/CTF/error.log
     volumes:
-      - .data/CTFd/logs:/var/log/CTFd
-      - .data/CTFd/uploads:/var/uploads
-      - ./:/opt/CTFd
+      - .data/CTF/logs:/var/log/CTF
+      - .data/CTF/uploads:/var/uploads
+      - ./:/opt/CTF
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       - db
@@ -42,10 +42,10 @@ services:
     image: mariadb:10.11
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=ctfd
-      - MYSQL_USER=ctfd
-      - MYSQL_PASSWORD=ctfd
-      - MYSQL_DATABASE=ctfd
+      - MYSQL_ROOT_PASSWORD=ctf
+      - MYSQL_USER=ctf
+      - MYSQL_PASSWORD=ctf
+      - MYSQL_DATABASE=ctf
     volumes:
       - .data/mysql:/var/lib/mysql
     networks:

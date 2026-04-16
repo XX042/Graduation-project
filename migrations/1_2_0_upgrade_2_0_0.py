@@ -2,7 +2,7 @@ from __future__ import print_function
 import sys
 import os
 
-# This is important to allow access to the CTFd application factory
+# This is important to allow access to the CTF application factory
 sys.path.append(os.getcwd())
 
 import datetime
@@ -11,7 +11,7 @@ import netaddr
 from flask_sqlalchemy import SQLAlchemy
 from passlib.hash import bcrypt_sha256
 from sqlalchemy.sql.expression import union_all
-from CTFd import config, create_app
+from CTF import config, create_app
 from sqlalchemy_utils import (
     drop_database,
 )
@@ -32,10 +32,10 @@ def cast_bool(value):
 if __name__ == '__main__':
     print("/*\\ Migrating your database to 2.0.0 can potentially lose data./*\\")
     print("""/*\\ Please be sure to back up all data by:
-        * creating a CTFd export
+        * creating a CTF export
         * creating a dump of your actual database
-        * and backing up the CTFd source code directory""")
-    print("/*\\ CTFd maintainers are not responsible for any data loss! /*\\")
+        * and backing up the CTF source code directory""")
+    print("/*\\ CTF maintainers are not responsible for any data loss! /*\\")
     if input('Run database migrations (Y/N)').lower().strip() == 'y':
         pass
     else:
@@ -126,7 +126,7 @@ if __name__ == '__main__':
 
     print('MIGRATING Unlocks')
     for unlock in old_data['unlocks']:
-        unlock['user_id'] = unlock.pop('teamid')  # This is intentional as previous CTFds are effectively in user mode
+        unlock['user_id'] = unlock.pop('teamid')  # This is intentional as previous CTFs are effectively in user mode
         unlock['target'] = unlock.pop('itemid')
         unlock['type'] = unlock.pop('model')
         new_conn['unlocks'].insert(dict(unlock))
@@ -134,7 +134,7 @@ if __name__ == '__main__':
 
     print('MIGRATING Awards')
     for award in old_data['awards']:
-        award['user_id'] = award.pop('teamid')  # This is intentional as previous CTFds are effectively in user mode
+        award['user_id'] = award.pop('teamid')  # This is intentional as previous CTFs are effectively in user mode
         new_conn['awards'].insert(dict(award))
     del old_data['awards']
 

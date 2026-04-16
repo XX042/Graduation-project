@@ -1,11 +1,11 @@
 lint:
-	flake8 --ignore=E402,E501,E712,W503,E203 --exclude=CTFd/uploads CTFd/ tests/
-	black --check --exclude=CTFd/uploads CTFd/**/*.py tests/**/*.py
-	prettier --check 'CTFd/themes/**/*'
+	flake8 --ignore=E402,E501,E712,W503,E203 --exclude=CTF/uploads CTF/ tests/
+	black --check --exclude=CTF/uploads CTF/**/*.py tests/**/*.py
+	prettier --check 'CTF/themes/**/*'
 
 test:
-	pytest --cov=CTFd --disable-warnings -n auto
-	bandit -r CTFd -x CTFd/uploads
+	pytest --cov=CTF --disable-warnings -n auto
+	bandit -r CTF -x CTF/uploads
 
 serve:
 	python serve.py

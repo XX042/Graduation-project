@@ -18,10 +18,10 @@ RUN apk add --no-cache \
 WORKDIR $WORKDIR
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
-RUN mkdir -p $WORKDIR /var/log/CTFd /var/uploads
+RUN mkdir -p $WORKDIR /var/log/CTF /var/uploads
 COPY . $WORKDIR
 
-RUN for d in CTFd/plugins/*; do \
+RUN for d in CTF/plugins/*; do \
       if [ -f "$d/requirements.txt" ]; then \
         pip install --no-cache-dir -r $d/requirements.txt; \
       fi; \
