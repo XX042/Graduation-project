@@ -1,0 +1,67 @@
+[2026-04-16 06:30:57 +0000] [1] [INFO] Starting gunicorn 19.9.0
+[2026-04-16 06:30:57 +0000] [1] [INFO] Listening at: http://0.0.0.0:4000 (1)
+[2026-04-16 06:30:57 +0000] [1] [INFO] Using worker: gevent
+[2026-04-16 06:30:57 +0000] [40] [INFO] Booting worker with pid: 40
+[2026-04-16 11:16:09 +0000] [1] [INFO] Handling signal: term
+[2026-04-16 11:16:09 +0000] [40] [ERROR] Error handling request
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 184, in _read_from_socket
+    raise socket.error(SERVER_CLOSED_CONNECTION_ERROR)
+OSError: Connection closed by server.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2952, in _execute
+    return command(*args)
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 636, in read_response
+    raise e
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 633, in read_response
+    response = self._parser.read_response()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 291, in read_response
+    response = self._buffer.readline()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 223, in readline
+    self._read_from_socket()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 198, in _read_from_socket
+    (e.args,))
+redis.exceptions.ConnectionError: Error while reading from socket: ('Connection closed by server.',)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 493, in connect
+    sock = self._connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 550, in _connect
+    raise err
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 538, in _connect
+    sock.connect(socket_address)
+  File "/usr/local/lib/python3.7/site-packages/gevent/_socket3.py", line 335, in connect
+    raise error(err, strerror(err))
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.7/site-packages/gunicorn/workers/base_async.py", line 114, in handle_request
+    for item in respiter:
+  File "/usr/local/lib/python3.7/site-packages/werkzeug/wsgi.py", line 507, in __next__
+    return self._next()
+  File "/usr/local/lib/python3.7/site-packages/werkzeug/wrappers/base_response.py", line 45, in _iter_encoded
+    for item in iterable:
+  File "/usr/local/lib/python3.7/site-packages/flask/helpers.py", line 152, in generator
+    for item in gen:
+  File "/opt/CTF/CTF/events/__init__.py", line 13, in gen
+    for event in current_app.events_manager.subscribe():
+  File "/opt/CTF/CTF/utils/events/__init__.py", line 78, in subscribe
+    for message in pubsub.listen():
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 3045, in listen
+    response = self.handle_message(self.parse_response(block=True))
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2974, in parse_response
+    return self._execute(connection, connection.read_response)
+  File "/usr/local/lib/python3.7/site-packages/redis/client.py", line 2959, in _execute
+    connection.connect()
+  File "/usr/local/lib/python3.7/site-packages/redis/connection.py", line 498, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to cache:6379. Connection refused.
+[2026-04-16 11:16:09 +0000] [40] [INFO] Worker exiting (pid: 40)
+[2026-04-16 11:16:10 +0000] [1] [INFO] Shutting down: Master
