@@ -3,17 +3,17 @@
 
 		<div class="form-group">
 			<label>
-				Team Name Changes<br>
+				名称修改<br>
 				<small class="form-text text-muted">
-					Control whether users can change their names
+					控制用户或队伍是否允许修改名称
 				</small>
 			</label>
 			<select class="form-control" name="name_changes">
-				<option value="true" {% if name_changes == True or name_changes == None %}selected{% endif %}>Enabled</option>
-				<option value="false" {% if name_changes == False %}selected{% endif %}>Disabled</option>
+				<option value="true" {% if name_changes == True or name_changes == None %}selected{% endif %}>启用</option>
+				<option value="false" {% if name_changes == False %}selected{% endif %}>禁用</option>
 			</select>
 		</div>
 
-		<button type="submit" class="btn btn-md btn-primary float-right">Update</button>
+		<button type="submit" class="btn btn-md btn-primary float-right">更新</button>
 	</form>
 </div>

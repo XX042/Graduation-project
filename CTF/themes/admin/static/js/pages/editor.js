@@ -120,9 +120,9 @@ function submit_form() {
     .then(function(response) {
       if (method === "PATCH" && response.success) {
         ezal({
-          title: "Saved",
-          body: "Your changes have been saved",
-          button: "Okay"
+          title: "已保存",
+          body: "修改已保存",
+          button: "好的"
         });
       } else {
         window.location = script_root + "/admin/pages/" + response.data.id;
@@ -172,8 +172,8 @@ $(document).ready(function() {
   $("#media-delete").click(function(e) {
     var file_id = $(this).attr("data-id");
     ezq({
-      title: "Delete File?",
-      body: "Are you sure you want to delete this file?",
+      title: "删除文件？",
+      body: "确定删除这个文件吗？",
       success: function() {
         CTF.fetch("/api/v1/files/" + file_id, {
           method: "DELETE",

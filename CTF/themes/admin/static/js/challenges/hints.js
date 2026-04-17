@@ -20,15 +20,15 @@ function loadhint(hintid) {
   hint(hintid).then(function(response) {
     if (response.data.content) {
       ezal({
-        title: "Hint",
+        title: "提示",
         body: md.render(response.data.content),
-        button: "Got it!"
+        button: "知道了"
       });
     } else {
       ezal({
-        title: "Error",
-        body: "Error loading hint!",
-        button: "OK"
+        title: "错误",
+        body: "提示加载失败！",
+        button: "确定"
       });
     }
   });
@@ -64,8 +64,8 @@ $(document).ready(function() {
       .parent()
       .parent();
     ezq({
-      title: "Delete Hint",
-      body: "Are you sure you want to delete this hint?",
+      title: "删除提示",
+      body: "确定删除这条提示吗？",
       success: function() {
         CTF.fetch("/api/v1/hints/" + hint_id, {
           method: "DELETE"

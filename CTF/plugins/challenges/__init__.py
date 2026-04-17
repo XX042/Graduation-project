@@ -138,8 +138,8 @@ class CTFStandardChallenge(BaseChallenge):
         flags = Flags.query.filter_by(challenge_id=challenge.id).all()
         for flag in flags:
             if get_flag_class(flag.type).compare(flag, submission):
-                return True, "Correct"
-        return False, "Incorrect"
+                return True, "答案正确"
+        return False, "答案错误"
 
     @staticmethod
     def solve(user, team, challenge, request):
@@ -193,7 +193,7 @@ class RemovedAwdChallenge(CTFStandardChallenge):
 
     @staticmethod
     def attempt(challenge, request):
-        return False, "This challenge type has been removed"
+        return False, "该题型已移除"
 
 
 REMOVED_CHALLENGE_CLASSES = {"ada_challenge": RemovedAwdChallenge}

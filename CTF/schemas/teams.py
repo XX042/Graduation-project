@@ -21,7 +21,7 @@ class TeamSchema(ma.ModelSchema):
         required=True,
         allow_none=False,
         validate=[
-            validate.Length(min=1, max=128, error="Team names must not be empty")
+            validate.Length(min=1, max=128, error="队伍名不能为空")
         ],
     )
     website = field_for(
@@ -30,7 +30,7 @@ class TeamSchema(ma.ModelSchema):
         validate=[
             # This is a dirty hack to let website accept empty strings so you can remove your website
             lambda website: validate.URL(
-                error="Websites must be a proper URL starting with http or https",
+                error="网站必须是 http 或 https 开头的 URL",
                 schemes={"http", "https"},
             )(website)
             if website
@@ -52,21 +52,15 @@ class TeamSchema(ma.ModelSchema):
             team_id = int(data.get("id", 0))
             if team_id:
                 if existing_team and existing_team.id != team_id:
-                    raise ValidationError(
-                        "Team name has already been taken", field_names=["name"]
-                    )
+                    raise ValidationError("队伍名已被占用", field_names=["name"])
             else:
                 # If there's no Team ID it means that the admin is creating a team with no ID.
                 if existing_team:
                     if current_team:
                         if current_team.id != existing_team.id:
-                            raise ValidationError(
-                                "Team name has already been taken", field_names=["name"]
-                            )
+                            raise ValidationError("队伍名已被占用", field_names=["name"])
                     else:
-                        raise ValidationError(
-                            "Team name has already been taken", field_names=["name"]
-                        )
+                        raise ValidationError("队伍名已被占用", field_names=["name"])
         else:
             # We need to allow teams to edit themselves and allow the "conflict"
             if data["name"] == current_team.name:
@@ -74,14 +68,10 @@ class TeamSchema(ma.ModelSchema):
             else:
                 name_changes = get_config("name_changes", default=True)
                 if bool(name_changes) is False:
-                    raise ValidationError(
-                        "Name changes are disabled", field_names=["name"]
-                    )
+                    raise ValidationError("当前禁止修改名称", field_names=["name"])
 
                 if existing_team:
-                    raise ValidationError(
-                        "Team name has already been taken", field_names=["name"]
-                    )
+                    raise ValidationError("队伍名已被占用", field_names=["name"])
 
     @pre_load
     def validate_password_confirmation(self, data):
@@ -95,15 +85,10 @@ class TeamSchema(ma.ModelSchema):
             current_user = get_current_user()
 
             if current_team.captain_id != current_user.id:
-                raise ValidationError(
-                    "Only the captain can change the team password",
-                    field_names=["captain_id"],
-                )
+                raise ValidationError("仅队长可修改队伍密码", field_names=["captain_id"])
 
             if password and (bool(confirm) is False):
-                raise ValidationError(
-                    "Please confirm your current password", field_names=["confirm"]
-                )
+                raise ValidationError("请确认当前密码", field_names=["confirm"])
 
             if password and confirm:
                 test = verify_password(
@@ -112,9 +97,7 @@ class TeamSchema(ma.ModelSchema):
                 if test is True:
                     return data
                 else:
-                    raise ValidationError(
-                        "Your previous password is incorrect", field_names=["confirm"]
-                    )
+                    raise ValidationError("原密码错误", field_names=["confirm"])
             else:
                 data.pop("password", None)
                 data.pop("confirm", None)
@@ -135,17 +118,14 @@ class TeamSchema(ma.ModelSchema):
             if captain in target_team.members:
                 return
             else:
-                raise ValidationError("Invalid Captain ID", field_names=["captain_id"])
+                raise ValidationError("队长 ID 无效", field_names=["captain_id"])
         else:
             current_team = get_current_team()
             current_user = get_current_user()
             if current_team.captain_id == current_user.id:
                 return
             else:
-                raise ValidationError(
-                    "Only the captain can change team captain",
-                    field_names=["captain_id"],
-                )
+                raise ValidationError("仅队长可转让队长", field_names=["captain_id"])
 
     views = {
         "user": [

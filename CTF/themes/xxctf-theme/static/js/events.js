@@ -31,7 +31,7 @@ function render(data) {
   ezal({
     title: data.title,
     body: data.content,
-    button: "Got it!"
+      button: "知道了"
   });
   sound.play();
 }

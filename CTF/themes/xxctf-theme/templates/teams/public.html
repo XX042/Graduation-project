@@ -16,25 +16,23 @@
 	        </div>
 			{% if team.oauth_id %}
 				<a href="https://majorleaguecyber.org/t/{{ team.name }}">
-					<h3><span class="badge badge-primary">Official</span></h3>
+					<h3><span class="badge badge-primary">认证</span></h3>
 				</a>
 			{% endif %}
 
 			<h2 id="team-place" class="text-center">
-				{# This intentionally hides the team's place when scores are hidden because this can be their internal profile
-			and we don't want to leak their place in the CTF. #}
-				{# Public page hiding is done at the route level #}
+				{# 按配置隐藏队伍排名，公开页由路由控制。 #}
 				{% if scores_visible() %}
 					{% if place %}
 						{{ place }}
-						<small>place</small>
+						<small>名</small>
 					{% endif %}
 				{% endif %}
 			</h2>
 			<h2 id="team-score" class="text-center">
 				{% if score %}
 					{{ score }}
-					<small>points</small>
+					<small>分</small>
 				{% endif %}
 			</h2>
 
@@ -58,7 +56,7 @@
 
 			{% if score_frozen %}
 				<div class="row">
-					<h1 class="text-center">Scoreboard has been frozen.</h1>
+					<h1 class="text-center">排行榜已冻结。</h1>
 				</div>
 			{% endif %}
 
@@ -66,12 +64,12 @@
 
 			<div class="row">
 				<div class="col-md-12">
-					<h3>Members</h3>
+					<h3>成员</h3>
 					<table class="table table-striped">
 						<thead>
 						<tr>
-							<td><b>User Name</b></td>
-							<td><b>Score</b></td>
+							<td><b>用户名</b></td>
+							<td><b>分数</b></td>
 						</tr>
 						</thead>
 						<tbody>
@@ -113,7 +111,7 @@
 				{% if awards %}
 					<div class="row">
 						<div class="col-md-12">
-							<h3>Awards</h3>
+							<h3>奖励</h3>
 						</div>
 						{% for award in awards %}
 							<div class="col-md-3 col-sm-6">
@@ -130,14 +128,14 @@
 
 				<div class="row">
 					<div class="col-md-12">
-						<h3>Solves</h3>
+						<h3>解题记录</h3>
 						<table class="table table-striped">
 							<thead>
 							<tr>
-								<td><b>Challenge</b></td>
-								<td class="d-none d-md-block d-lg-block"><b>Category</b></td>
-								<td><b>Value</b></td>
-								<td><b>Time</b></td>
+								<td><b>题目</b></td>
+								<td class="d-none d-md-block d-lg-block"><b>分类</b></td>
+								<td><b>分值</b></td>
+								<td><b>时间</b></td>
 							</tr>
 							</thead>
 							<tbody>
@@ -150,7 +148,7 @@
 									<td>{{ solve.challenge.value }}</td>
 									<td class="solve-time">
 										<script>
-                                            document.write(moment("{{ solve.date | isoformat }}").local().format('MMMM Do, h:mm:ss A'))
+                                            document.write(moment("{{ solve.date | isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))
 										</script>
 									</td>
 								</tr>
@@ -160,7 +158,7 @@
 					</div>
 				</div>
 			{% else %}
-				<div class="text-center"><h3 class="spinner-error">No solves yet</h3></div>
+				<div class="text-center"><h3 class="spinner-error">暂无解题记录</h3></div>
 			{% endif %}
 		{% endif %}
 	</div>

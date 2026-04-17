@@ -18,5 +18,5 @@ class SubmissionPropertyCounts(Resource):
             )
             return {"success": True, "data": dict(data)}
         else:
-            response = {"success": False, "errors": "That could not be found"}, 404
+            response = {"success": False, "errors": "未找到目标"}, 404
             return response

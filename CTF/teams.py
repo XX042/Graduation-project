@@ -57,7 +57,7 @@ def join():
 
             return redirect(url_for("challenges.listing"))
         else:
-            errors = ["That information is incorrect"]
+            errors = ["队伍信息错误"]
             return render_template("teams/join_team.html", errors=errors)
 
 
@@ -76,9 +76,9 @@ def new():
 
         existing_team = Teams.query.filter_by(name=teamname).first()
         if existing_team:
-            errors.append("That team name is already taken")
+            errors.append("队伍名已被占用")
         if not teamname:
-            errors.append("That team name is invalid")
+            errors.append("队伍名无效")
 
         if errors:
             return render_template("teams/new_team.html", errors=errors)

@@ -8,7 +8,7 @@
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h2 class="modal-action text-center w-100">Edit Team</h2>
+				<h2 class="modal-action text-center w-100">编辑队伍</h2>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">&times;</span>
 				</button>
@@ -24,7 +24,7 @@
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h2 class="modal-action text-center w-100">Choose Captain</h2>
+				<h2 class="modal-action text-center w-100">选择队长</h2>
 				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 					<span aria-hidden="true">&times;</span>
 				</button>
@@ -41,16 +41,16 @@
 		<h1 id="team-id" class="text-center">{{ team.name }}</h1>
 		<div class="mb-2">
 			{% if team.hidden %}
-				<span class="badge badge-danger">hidden</span>
+				<span class="badge badge-danger">隐藏</span>
 			{% endif %}
 			{% if team.banned %}
-				<span class="badge badge-danger">banned</span>
+				<span class="badge badge-danger">封禁</span>
 			{% endif %}
 		</div>
 
 		{% if team.oauth_id %}
 			<a href="https://majorleaguecyber.org/t/{{ team.name }}">
-				<h3><span class="badge badge-primary">Official</span></h3>
+				<h3><span class="badge badge-primary">认证</span></h3>
 			</a>
 		{% endif %}
 
@@ -58,31 +58,31 @@
 			<h3><span class="badge badge-primary">{{ team.affiliation }}</span></h3>
 		{% endif %}
 
-		<h2 class="text-center">{{ members | length }} members</h2>
+		<h2 class="text-center">{{ members | length }} 名成员</h2>
 		<h3 id="team-place" class="text-center">
 			{% if place %}
 				{{ place }}
-				<small>place</small>
+				<small>名</small>
 			{% endif %}
 		</h3>
 		<h3 id="team-score" class="text-center">
 			{% if score %}
 				{{ score }}
-				<small>points</small>
+				<small>分</small>
 			{% endif %}
 		</h3>
 		<div class="pt-3">
 			<a class="edit-team">
 				<i class="btn-fa fas fa-pencil-alt fa-2x px-2" data-toggle="tooltip" data-placement="top"
-				   title="Edit Team"></i>
+				   title="编辑队伍"></i>
 			</a>
 			<a class="edit-captain">
 				<i class="btn-fa fas fa-user-tag fa-2x px-2" data-toggle="tooltip" data-placement="top"
-				   title="Choose Captain"></i>
+				   title="选择队长"></i>
 			</a>
 			<a class="delete-team">
 				<i class="btn-fa fas fa-trash-alt fa-2x px-2" data-toggle="tooltip" data-placement="top"
-				   title="Delete Team"></i>
+				   title="删除队伍"></i>
 			</a>
 		</div>
 	</div>
@@ -108,7 +108,7 @@
 			</div>
 		{% else %}
 			<h3 class="spinner-error text-center w-100">
-				No solves yet
+				暂无解题
 			</h3>
 		{% endif %}
 	</div>
@@ -116,11 +116,11 @@
 	<div class="row pt-5">
 		<div class="col-md-12">
 			<table class="table table-striped">
-				<h3 class="text-center">Team Members</h3>
+				<h3 class="text-center">队伍成员</h3>
 				<thead>
 				<tr>
 					<td class="text-center"></td>
-					<td class="text-center"><b>User Name</b></td>
+					<td class="text-center"><b>用户名</b></td>
 					<td class="text-center"></td>
 				</tr>
 				</thead>
@@ -129,7 +129,7 @@
 					<tr>
 						<td class="text-center">
 							{% if team.captain_id == member.id %}
-								<span class="badge badge-primary">Captain</span>
+								<span class="badge badge-primary">队长</span>
 							{% endif %}
 						</td>
 						<td class="text-left">
@@ -140,7 +140,7 @@
 						<td class="text-center">
 							<span class="delete-member cursor-pointer" member-id="{{ member.id }}"
 							  member-name="{{ member.name }}" data-toggle="tooltip"
-								  data-placement="top" title="Remove {{ member.name }}">
+							  data-placement="top" title="移除 {{ member.name }}">
 								<i class="fas fa-times"></i>
 							</span>
 						</td>
@@ -153,13 +153,13 @@
 
 	<nav class="nav nav-tabs nav-fill pt-5" id="myTab" role="tablist">
 		<a class="nav-item nav-link active" id="nav-solves-tab" data-toggle="tab" href="#nav-solves" role="tab"
-		   aria-controls="nav-solves" aria-selected="true">Solves</a>
+		   aria-controls="nav-solves" aria-selected="true">解出</a>
 
 		<a class="nav-item nav-link" id="nav-wrong-tab" data-toggle="tab" href="#nav-wrong" role="tab"
-		   aria-controls="nav-wrong" aria-selected="false">Fails</a>
+		   aria-controls="nav-wrong" aria-selected="false">错误提交</a>
 
 		<a class="nav-item nav-link" id="nav-awards-tab" data-toggle="tab" href="#nav-awards" role="tab"
-		   aria-controls="nav-awards" aria-selected="false">Awards</a>
+		   aria-controls="nav-awards" aria-selected="false">奖励</a>
 	</nav>
 
 	<div class="tab-content" id="nav-tabContent">
@@ -167,16 +167,16 @@
 			<div class="row">
 				<div class="col-md-12">
 					<table class="table table-striped">
-					<h3 class="text-center py-3 d-block">Solves</h3>
+					<h3 class="text-center py-3 d-block">解出</h3>
 					<thead>
 					<tr>
-						<td class="text-center"><b>Challenge</b></td>
-						<td class="text-center"><b>User</b></td>
-						<td class="text-center"><b>Submitted</b></td>
-						<td class="text-center"><b>Category</b></td>
-						<td class="text-center"><b>Value</b></td>
-						<td class="text-center"><b>Time</b></td>
-						<td class="text-center"><b>Delete</b></td>
+						<td class="text-center"><b>题目</b></td>
+						<td class="text-center"><b>用户</b></td>
+						<td class="text-center"><b>提交内容</b></td>
+						<td class="text-center"><b>分类</b></td>
+						<td class="text-center"><b>分值</b></td>
+						<td class="text-center"><b>时间</b></td>
+						<td class="text-center"><b>删除</b></td>
 					</tr>
 					</thead>
 					<tbody>
@@ -196,13 +196,13 @@
 							<td class="text-center">{{ solve.challenge.category }}</td>
 							<td class="text-center">{{ solve.challenge.value }}</td>
 							<td class="text-center solve-time">
-								<script>document.write(moment("{{ solve.date|isoformat }}").local().format('MMMM Do, h:mm:ss A'))</script>
+								<script>document.write(moment("{{ solve.date|isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))</script>
 							</td>
 							<td class="text-center">
 								<span class="delete-submission" submission-id="{{ solve.id }}"
 									  submission-type="{{ solve.type }}"
 									  submission-challenge="{{ solve.challenge.name }}" data-toggle="tooltip"
-									  data-placement="top" title="Delete solve #{{ solve.id }}">
+								  data-placement="top" title="删除解题记录 #{{ solve.id }}">
 									<i class="fas fa-times"></i>
 								</span>
 							</td>
@@ -218,14 +218,14 @@
 			<div class="row">
 				<div class="col-md-12">
 					<table class="table table-striped">
-					<h3 class="text-center py-3 d-block">Fails</h3>
+					<h3 class="text-center py-3 d-block">错误提交</h3>
 					<thead>
 					<tr>
-						<td class="text-center"><b>Challenge</b></td>
-						<td class="text-center"><b>User</b></td>
-						<td class="text-center"><b>Submitted</b></td>
-						<td class="text-center"><b>Time</b></td>
-						<td class="text-center"><b>Delete</b></td>
+						<td class="text-center"><b>题目</b></td>
+						<td class="text-center"><b>用户</b></td>
+						<td class="text-center"><b>提交内容</b></td>
+						<td class="text-center"><b>时间</b></td>
+						<td class="text-center"><b>删除</b></td>
 					</tr>
 					</thead>
 					<tbody>
@@ -243,13 +243,13 @@
 							</td>
 							<td class="flag" id="{{ fail.id }}"><pre>{{ fail.provided }}</pre></td>
 							<td class="text-center solve-time">
-								<script>document.write(moment("{{ fail.date|isoformat }}").local().format('MMMM Do, h:mm:ss A'))</script>
+								<script>document.write(moment("{{ fail.date|isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))</script>
 							</td>
 							<td class="text-center">
 								<span class="delete-submission" submission-id="{{ fail.id }}"
 									  submission-type="{{ fail.type }}"
 									  submission-challenge="{{ fail.challenge.name }}" data-toggle="tooltip"
-									  data-placement="top" title="Delete fail #{{ fail.id }}">
+								  data-placement="top" title="删除错误提交 #{{ fail.id }}">
 									<i class="fas fa-times"></i>
 								</span>
 							</td>
@@ -265,17 +265,17 @@
 			<div class="row">
 				<div class="col-md-12">
 					<table class="table table-striped">
-						<h3 class="text-center py-3 d-block">Awards</h3>
+						<h3 class="text-center py-3 d-block">奖励</h3>
 						<thead>
 						<tr>
-							<td class="text-center"><b>Name</b></td>
-							<td class="text-center"><b>User</b></td>
-							<td class="text-center"><b>Description</b></td>
-							<td class="text-center"><b>Date</b></td>
-							<td class="text-center"><b>Value</b></td>
-							<td class="text-center"><b>Category</b></td>
-							<td class="text-center"><b>Icon</b></td>
-							<td class="text-center"><b>Delete</b></td>
+							<td class="text-center"><b>名称</b></td>
+							<td class="text-center"><b>用户</b></td>
+							<td class="text-center"><b>说明</b></td>
+							<td class="text-center"><b>日期</b></td>
+							<td class="text-center"><b>分值</b></td>
+							<td class="text-center"><b>分类</b></td>
+							<td class="text-center"><b>图标</b></td>
+							<td class="text-center"><b>删除</b></td>
 						</tr>
 						</thead>
 						<tbody id="awards-body">
@@ -289,7 +289,7 @@
 								</td>
 								<td class=""><pre>{{ award.description }}</pre></td>
 								<td class="text-center solve-time">
-									<script>document.write(moment("{{ award.date|isoformat }}").local().format('MMMM Do, h:mm:ss A'))</script>
+									<script>document.write(moment("{{ award.date|isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))</script>
 								</td>
 								<td class="text-center">{{ award.value }}</td>
 								<td class="text-center">{{ award.category }}</td>
@@ -297,7 +297,7 @@
 
 								<td class="text-center">
 									<span class="delete-award" award-id="{{ award.id }}" award-name="{{ award.name }}"
-										  data-toggle="tooltip" data-placement="top" title="Delete award #{{ award.id }}">
+									  data-toggle="tooltip" data-placement="top" title="删除奖励 #{{ award.id }}">
 										<i class="fas fa-times"></i>
 									</span>
 								</td>
@@ -313,12 +313,12 @@
 	<div class="row pt-5">
 		<div class="col-md-12">
 			<table class="table table-striped">
-				<h3 class="text-center">IP Addresses</h3>
+				<h3 class="text-center">IP 地址</h3>
 				<thead>
 				<tr>
-					<td class="text-center"><b>User</b></td>
-					<td class="text-center"><b>IP Address</b></td>
-					<td class="text-center"><b>Last Seen</b></td>
+					<td class="text-center"><b>用户</b></td>
+					<td class="text-center"><b>IP 地址</b></td>
+					<td class="text-center"><b>最后出现</b></td>
 				</tr>
 				</thead>
 				<tbody>
@@ -331,7 +331,7 @@
 						</td>
 						<td class="text-center">{{ addr.ip }}</td>
 						<td class="text-center solve-time">
-							<script>document.write(moment("{{ addr.date|isoformat }}").local().format('MMMM Do, h:mm:ss A'))</script>
+							<script>document.write(moment("{{ addr.date|isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))</script>
 						</td>
 					</tr>
 				{% endfor %}

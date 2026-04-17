@@ -35,13 +35,7 @@ function renderSubmissionResponse(response, cb) {
     result_notification.slideDown();
 
     $(".challenge-solves").text(
-      parseInt(
-        $(".challenge-solves")
-          .text()
-          .split(" ")[0]
-      ) +
-        1 +
-        " Solves"
+      (parseInt($(".challenge-solves").text()) || 0) + 1 + " 次解出"
     );
 
     answer_input.val("");
@@ -177,8 +171,8 @@ $(document).ready(function() {
 
   $(".delete-challenge").click(function(e) {
     ezq({
-      title: "Delete Challenge",
-      body: "Are you sure you want to delete {0}".format(
+      title: "删除题目",
+      body: "确定删除 {0} 吗？".format(
         "<strong>" + htmlentities(CHALLENGE_NAME) + "</strong>"
       ),
       success: function() {
@@ -217,9 +211,9 @@ $(document).ready(function() {
       .then(function(data) {
         if (data.success) {
           ezal({
-            title: "Success",
-            body: "Your challenge has been updated!",
-            button: "OK"
+            title: "成功",
+            body: "题目已更新！",
+            button: "确定"
           });
         }
       });

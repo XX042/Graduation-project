@@ -18,7 +18,7 @@
 				<div class="container">
 					<div class="row">
 						<div class="col-md-12">
-							<h3 class="text-center">Media Library</h3>
+							<h3 class="text-center">媒体库</h3>
 						</div>
 					</div>
 				</div>
@@ -33,7 +33,7 @@
 							<div class="col-md-6" id="media-library-list">
 							</div>
 							<div class="col-md-6" id="media-library-details">
-								<h4 class="text-center">Media Details</h4>
+								<h4 class="text-center">媒体详情</h4>
 								<div id="media-item">
 									<div class="text-center" id="media-icon">
 									</div>
@@ -42,7 +42,7 @@
 									</div>
 									<br>
 									<div class="form-group">
-										Link: <input class="form-control" type="text" id="media-link" readonly>
+										链接：<input class="form-control" type="text" id="media-link" readonly>
 									</div>
 
 									<div class="form-group text-center">
@@ -50,21 +50,21 @@
 											<div class="col-md-6">
 												<button class="btn btn-success w-100" id="media-insert"
 														data-toggle="tooltip" data-placement="top"
-														title="Insert link into editor">
-													Insert
+												title="插入到编辑器">
+											插入
 												</button>
 											</div>
 											<div class="col-md-3">
 												<button class="btn btn-primary w-100" id="media-download"
 														data-toggle="tooltip" data-placement="top"
-														title="Download file">
+												title="下载文件">
 													<i class="fas fa-download"></i>
 												</button>
 											</div>
 											<div class="col-md-3">
 												<button class="btn btn-danger w-100" id="media-delete"
 														data-toggle="tooltip" data-placement="top"
-														title="Delete file">
+												title="删除文件">
 													<i class="far fa-trash-alt"></i>
 												</button>
 											</div>
@@ -78,11 +78,11 @@
 				<form id="media-library-upload" enctype="multipart/form-data">
 					<div class="form-group">
 						<label for="media-files">
-							Upload Files
+							上传文件
 						</label>
 						<input type="file" name="file" id="media-files" class="form-control-file" multiple>
 						<sub class="help-block">
-							Attach multiple files using Control+Click or Cmd+Click.
+							可按 Ctrl/Cmd 多选文件。
 						</sub>
 					</div>
 					<input type="hidden" value="page" name="type">
@@ -90,7 +90,7 @@
 			</div>
 			<div class="modal-footer">
 				<div class="float-right">
-					<button type="submit" class="btn btn-primary" onclick="upload_media()">Upload</button>
+					<button type="submit" class="btn btn-primary" onclick="upload_media()">上传</button>
 				</div>
 			</div>
 		</div>
@@ -116,41 +116,40 @@
 				<div class="form-group">
 					<div class="col-md-12">
 						<label>
-							Title<br>
-							<small class="text-muted">This is the title shown on the navigation bar</small>
+							标题<br>
+							<small class="text-muted">显示在导航栏的标题</small>
 						</label>
 						<input class="form-control radius" id="route" type="text" name="title"
-							   value="{% if page is defined %}{{ page.title }}{% endif %}" placeholder="Title">
+						   value="{% if page is defined %}{{ page.title }}{% endif %}" placeholder="标题">
 					</div>
 				</div>
 
 				<div class="form-group">
 					<div class="col-md-12">
 						<label>
-							Route<br>
+							路由<br>
 							<small class="text-muted">
-								This is the URL route that your page will be at (e.g. /page). You can
-								also enter links to link to that page.
+								页面访问路径，如 /page；也可填写外链。
 							</small>
 						</label>
 						<input class="form-control radius" id="route" type="text" name="route"
-							   value="{% if page is defined %}{{ page.route }}{% endif %}" placeholder="Route">
+						   value="{% if page is defined %}{{ page.route }}{% endif %}" placeholder="路由">
 					</div>
 				</div>
 
 				<div class="form-group">
 					<div class="col-md-12">
 
-						<h3>Content</h3>
-						<small class="text-muted">This is the HTML content of your page</small>
+						<h3>内容</h3>
+						<small class="text-muted">页面 HTML 内容</small>
 
 						<ul class="nav nav-tabs" role="tablist" id="content-edit">
 							<li class="nav-item" role="presentation" class="active">
 								<a class="nav-link active" href="#content-write" aria-controls="home" role="tab"
-								   data-toggle="tab">Write</a>
+							   data-toggle="tab">编辑</a>
 							</li>
 							<li class="nav-item" role="presentation">
-								<a class="nav-link" onclick="preview_page(); return true;" href="#">Preview</a>
+							<a class="nav-link" onclick="preview_page(); return true;" href="#">预览</a>
 							</li>
 						</ul>
 

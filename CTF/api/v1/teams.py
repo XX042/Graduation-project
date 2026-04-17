@@ -128,7 +128,7 @@ class TeamPrivate(Resource):
             return (
                 {
                     "success": False,
-                    "errors": {"": ["Only team captains can edit team information"]},
+                    "errors": {"": ["仅队长可编辑队伍信息"]},
                 },
                 403,
             )
@@ -180,7 +180,7 @@ class TeamMembers(Resource):
             return (
                 {
                     "success": False,
-                    "errors": {"id": ["User has already joined a team"]},
+                    "errors": {"id": ["用户已加入队伍"]},
                 },
                 400,
             )
@@ -209,7 +209,7 @@ class TeamMembers(Resource):
             db.session.commit()
         else:
             return (
-                {"success": False, "errors": {"id": ["User is not part of this team"]}},
+                {"success": False, "errors": {"id": ["用户不在该队伍中"]}},
                 400,
             )
 

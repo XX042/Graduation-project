@@ -6,7 +6,7 @@ function upload_files(form, cb) {
   formData.append("nonce", csrf_nonce);
   var pg = ezpg({
     width: 0,
-    title: "Upload Progress"
+    title: "上传进度"
   });
   $.ajax({
     url: script_root + "/api/v1/files",

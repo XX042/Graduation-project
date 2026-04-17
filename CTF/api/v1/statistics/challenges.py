@@ -20,7 +20,7 @@ class ChallengePropertyCounts(Resource):
             )
             return {"success": True, "data": dict(data)}
         else:
-            response = {"message": "That could not be found"}, 404
+            response = {"message": "未找到目标"}, 404
             return response
 
 

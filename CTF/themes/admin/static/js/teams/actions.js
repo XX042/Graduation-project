@@ -21,8 +21,8 @@ $(document).ready(function() {
       .parent();
 
     ezq({
-      title: "Remove Member",
-      body: "Are you sure you want to remove {0} from {1}".format(
+      title: "移除成员",
+      body: "确定将 {0} 从 {1} 中移除吗？".format(
         "<strong>" + htmlentities(member_name) + "</strong>",
         "<strong>" + htmlentities(TEAM_NAME) + "</strong>"
       ),
@@ -45,8 +45,8 @@ $(document).ready(function() {
 
   $(".delete-team").click(function(e) {
     ezq({
-      title: "Delete Team",
-      body: "Are you sure you want to delete {0}".format(
+      title: "删除队伍",
+      body: "确定删除 {0} 吗？".format(
         "<strong>" + htmlentities(TEAM_NAME) + "</strong>"
       ),
       success: function() {
@@ -71,7 +71,7 @@ $(document).ready(function() {
     var submission_type = $(this).attr("submission-type");
     var submission_challenge = $(this).attr("submission-challenge");
 
-    var body = "<span>Are you sure you want to delete <strong>{0}</strong> submission from <strong>{1}</strong> for <strong>{2}</strong>?</span>".format(
+    var body = "<span>确定删除 <strong>{1}</strong> 在 <strong>{2}</strong> 的 <strong>{0}</strong> 提交吗？</span>".format(
       htmlentities(submission_type),
       htmlentities(TEAM_NAME),
       htmlentities(submission_challenge)
@@ -82,7 +82,7 @@ $(document).ready(function() {
       .parent();
 
     ezq({
-      title: "Delete Submission",
+      title: "删除提交",
       body: body,
       success: function() {
         CTF.fetch("/api/v1/submissions/" + submission_id, {
@@ -110,7 +110,7 @@ $(document).ready(function() {
     var award_id = $(this).attr("award-id");
     var award_name = $(this).attr("award-name");
 
-    var body = "<span>Are you sure you want to delete the <strong>{0}</strong> award from <strong>{1}</strong>?".format(
+    var body = "<span>确定删除 <strong>{1}</strong> 的 <strong>{0}</strong> 奖励吗？</span>".format(
       htmlentities(award_name),
       htmlentities(TEAM_NAME)
     );
@@ -120,7 +120,7 @@ $(document).ready(function() {
       .parent();
 
     ezq({
-      title: "Delete Award",
+      title: "删除奖励",
       body: body,
       success: function() {
         CTF.fetch("/api/v1/awards/" + award_id, {

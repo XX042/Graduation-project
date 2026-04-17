@@ -31,8 +31,8 @@ $(document).ready(function() {
     var notif_id = elem.attr("notif-id");
 
     ezq({
-      title: "Delete Notification",
-      body: "Are you sure you want to delete this notification?",
+      title: "删除通知",
+      body: "确定删除这条通知吗？",
       success: function() {
         CTF.fetch("/api/v1/notifications/" + notif_id, {
           method: "DELETE"

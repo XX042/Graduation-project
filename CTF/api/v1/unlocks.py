@@ -45,9 +45,7 @@ class UnlockList(Resource):
             return (
                 {
                     "success": False,
-                    "errors": {
-                        "score": "You do not have enough points to unlock this hint"
-                    },
+                    "errors": {"score": "积分不足，无法解锁提示"},
                 },
                 400,
             )

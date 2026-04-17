@@ -21,7 +21,7 @@ def teams_listing():
                 teams = Teams.query.filter(Teams.id == q).order_by(Teams.id.asc()).all()
             else:
                 teams = []
-                errors.append("Your ID search term is not numeric")
+                errors.append("ID 搜索值必须为数字")
         elif field == "name":
             teams = (
                 Teams.query.filter(Teams.name.like("%{}%".format(q)))

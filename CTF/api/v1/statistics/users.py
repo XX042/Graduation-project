@@ -24,4 +24,4 @@ class UserPropertyCounts(Resource):
             )
             return {"success": True, "data": dict(data)}
         else:
-            return {"success": False, "message": "That could not be found"}, 404
+            return {"success": False, "message": "未找到目标"}, 404

@@ -178,7 +178,7 @@ def init_request_processors(app):
                         return (
                             render_template(
                                 "errors/403.html",
-                                error="You have been banned from this CTF",
+                                error="你已被本场 CTF 封禁",
                             ),
                             403,
                         )
@@ -187,7 +187,7 @@ def init_request_processors(app):
                         return (
                             render_template(
                                 "errors/403.html",
-                                error="Your team has been banned from this CTF",
+                                error="你的队伍已被本场 CTF 封禁",
                             ),
                             403,
                         )

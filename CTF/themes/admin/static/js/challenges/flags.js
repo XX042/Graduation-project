@@ -114,8 +114,8 @@ $(document).ready(function() {
       .parent();
 
     ezq({
-      title: "Delete Flag",
-      body: "Are you sure you want to delete this flag?",
+      title: "删除 Flag",
+      body: "确定删除这个 Flag 吗？",
       success: function() {
         CTF.fetch("/api/v1/flags/" + flag_id, {
           method: "DELETE"

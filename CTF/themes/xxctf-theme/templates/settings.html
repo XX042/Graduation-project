@@ -8,7 +8,7 @@
 	<div class="section-inner">
 	    <div class="container">
 	        <div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
-	            <h3>Settings</h3>
+	            <h3>设置</h3>
 	            <div class="divider">//</div>
 	        </div>
 			<div class="row">
@@ -16,7 +16,7 @@
 				<form id="user-settings-form" method="post" accept-charset="utf-8" autocomplete="off" role="form" class="form-horizontal">
 					<div class="form-group">
 						<label for="name-input">
-							User Name
+							用户名
 						</label>
 						<input class="form-control" type="text" name="name" id="name-input" value="{{name}}"/>
 					</div>
@@ -25,13 +25,13 @@
 
 					<div class="form-group">
 						<label for="confirm-input">
-							Current Password
+							当前密码
 						</label>
 						<input class="form-control" type="password" name="confirm" id="confirm-input" />
 					</div>
 					<div class="form-group">
 						<label for="password-input">
-							New Password
+							新密码
 						</label>
 						<input class="form-control" type="password" name="password" id="password-input" />
 					</div>
@@ -40,19 +40,19 @@
 
 					<div class="form-group">
 						<label for="affiliation-input">
-							Affiliation
+							单位
 						</label>
 						<input class="form-control" type="text" name="affiliation" id="affiliation-input" value="{% if affiliation %}{{affiliation}}{% endif %}" />
 					</div>
 					<div class="form-group">
 						<label for="website-input">
-							Website
+							主页
 						</label>
 						<input class="form-control" type="url" name="website" id="website-input" value="{% if website %}{{website}}{% endif %}" />
 					</div>
 					<div class="form-group">
 						<label for="country-input">
-							Country
+							地区
 						</label>
 						<select class="form-control" id="country-input" name="country">
 							<option value=""></option>
@@ -67,7 +67,7 @@
 					</div>
 
 					<div class="form-group">
-						<button type="submit" id="submit" tabindex="5" class="btn btn-md btn-primary btn-outlined float-right">Submit</button>
+						<button type="submit" id="submit" tabindex="5" class="btn btn-md btn-primary btn-outlined float-right">提交</button>
 					</div>
 				</form>
 			</div>

@@ -6,7 +6,7 @@
 {% block content %}
 	<div class="jumbotron">
 		<div class="container">
-			<h1>Reset</h1>
+			<h1>重置</h1>
 		</div>
 	</div>
 	<div class="container">
@@ -15,14 +15,12 @@
 				<form method="POST" id="reset-ctf-form">
 					<div class="alert alert-danger" role="alert">
 						<p>
-							Resetting your CTF will delete all user and team data. Think carefully before resetting because
-							no automated backups are made and all non-challenge data is lost.
+							重置 CTF 会删除全部用户与队伍数据。当前不会自动备份，除题目外的数据都会丢失，请谨慎操作。
 						</p>
 
 						<span>
 							<strong>
-								Create backups of all data you need by <a href="{{ url_for('admin.config', _anchor='backup') }}">creating a CTF Export</a>
-								or by copying the database and CTF source code folder.
+								建议先<a href="{{ url_for('admin.config', _anchor='backup') }}">导出 CTF 备份</a>，或手动备份数据库与源码目录。
 							</strong>
 						</span>
 					</div>
@@ -30,7 +28,7 @@
 					<input id="nonce" type="hidden" name="nonce" value="{{ nonce }}">
 
 					<button class="btn btn-warning btn-lg btn-block">
-						Reset CTF
+						重置 CTF
 					</button>
 				</form>
 			</div>
@@ -43,8 +41,8 @@
 		$('#reset-ctf-form').submit(function(e){
 			e.preventDefault();
 			ezq({
-				title: "Reset CTF?",
-				body: "Are you sure you want to reset your CTF instance?",
+				title: "确认重置 CTF？",
+				body: "确定要重置当前 CTF 实例吗？",
 				success: function () {
 					$('#reset-ctf-form').off('submit').submit();
 				}

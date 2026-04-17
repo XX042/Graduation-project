@@ -23,7 +23,7 @@ def users_listing():
                 users = Users.query.filter(Users.id == q).order_by(Users.id.asc()).all()
             else:
                 users = []
-                errors.append("Your ID search term is not numeric")
+                errors.append("ID 搜索值必须为数字")
         elif field == "name":
             users = (
                 Users.query.filter(Users.name.like("%{}%".format(q)))

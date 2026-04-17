@@ -401,7 +401,7 @@ class ChallengeAttempt(Resource):
                     "success": True,
                     "data": {
                         "status": "ratelimited",
-                        "message": "You're submitting flags too fast. Slow down.",
+                        "message": "Flag 提交过快，请稍后再试。",
                     },
                 },
                 429,
@@ -421,7 +421,7 @@ class ChallengeAttempt(Resource):
                         "success": True,
                         "data": {
                             "status": "incorrect",
-                            "message": "You have 0 tries remaining",
+                    "message": "剩余尝试次数为 0",
                         },
                     },
                     403,
@@ -495,7 +495,7 @@ class ChallengeAttempt(Resource):
                 "success": True,
                 "data": {
                     "status": "already_solved",
-                    "message": "You already solved this",
+                "message": "你已解出本题",
                 },
             }
 

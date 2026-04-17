@@ -45,11 +45,9 @@ function load_date_values(place) {
     $("#" + place + "-zonetime").val("");
   } else {
     $("#" + place).val(utc.unix());
-    $("#" + place + "-local").val(
-      utc.local().format("dddd, MMMM Do YYYY, h:mm:ss a zz")
-    );
+    $("#" + place + "-local").val(utc.local().format("YYYY-MM-DD HH:mm:ss"));
     $("#" + place + "-zonetime").val(
-      utc.tz(timezone).format("dddd, MMMM Do YYYY, h:mm:ss a zz")
+      utc.tz(timezone).format("YYYY-MM-DD HH:mm:ss z")
     );
   }
 }
@@ -148,9 +146,9 @@ function upload_logo(form) {
             window.location.reload();
           } else {
             ezal({
-              title: "Error!",
-              body: "Logo uploading failed!",
-              button: "Okay"
+              title: "错误",
+              body: "Logo 上传失败！",
+              button: "好的"
             });
           }
         });
@@ -160,8 +158,8 @@ function upload_logo(form) {
 
 function remove_logo() {
   ezq({
-    title: "Remove logo",
-    body: "Are you sure you'd like to remove the CTF logo?",
+    title: "移除 Logo",
+    body: "确定移除 CTF Logo 吗？",
     success: function() {
       var params = {
         value: null
@@ -226,7 +224,7 @@ $(function() {
 
     var pg = ezpg({
       width: 0,
-      title: "Upload Progress"
+      title: "上传进度"
     });
 
     $.ajax({

@@ -53,7 +53,7 @@
             <div class="loader-icon">
                 <span class="icon icon-arrows-glide"></span>
             </div>
-            <h3 class="loader-text">Loading</h3>
+            <h3 class="loader-text">加载中</h3>
         </div>
     </div>
     <div class="navbar navbar-inverse navbar-fixed-top" id="navbar-main">
@@ -61,12 +61,12 @@
             <div class="container">
                 <div class="navbar-header">
                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#main-menu">
-                        <span class="sr-only">Toggle navigation</span>
+                        <span class="sr-only">切换导航</span>
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                     </button>
-                    <a class="brand" href="{{ url_for('views.static_html', route='/') }}" title="Outside">
+                    <a class="brand" href="{{ url_for('views.static_html', route='/') }}" title="首页">
                         <span class="title">
                             <!-- {% if get_ctf_logo() %}
 							<img class="img-responsive ctf_logo" src="{{ url_for('views.files', path=get_ctf_logo()) }}" height="25" alt="{{ get_ctf_name() }}">
@@ -96,21 +96,21 @@
 					{% endfor %}
                         <li id="notifications">
                             <a href="{{ url_for('views.notifications') }}">
-                                <span class="main-link">Notification</span>
+                                <span class="main-link">通知</span>
                                 <span class="jewel"></span>
                             </a>
                         </li>
                         {% if get_config('account_visibility') != 'admins' %}
 						<li class="nav-item" id="users">
 							<a class="nav-link" href="{{ url_for('users.listing') }}">
-                                <span class="main-link">Users</span>
+                                <span class="main-link">用户</span>
                                 <span class="jewel"></span>
                             </a>
 						</li>
 						{% if get_config('user_mode') == 'teams' %}
 						<li class="nav-item" id="teams">
 							<a class="nav-link" href="{{ url_for('teams.listing') }}">
-                                <span class="main-link">Teams</span>
+                                <span class="main-link">队伍</span>
                                 <span class="jewel"></span>
                             </a>
                         
@@ -119,13 +119,13 @@
 					    {% endif %}
 {#                        <li id="scoreboard">#}
 {#                            <a href="{{ url_for('scoreboard.listing') }}">#}
-{#                                <span class="main-link">Scoreboard</span>#}
+{#                                <span class="main-link">排行榜</span>#}
 {#                                <span class="jewel"></span>#}
 {#                            </a>#}
 {#                        </li>#}
                         <li id="challenges">
                             <a href="{{ url_for('challenges.listing') }}">
-                                <span class="main-link">Challenges</span>
+                                <span class="main-link">题目</span>
                                 <span class="jewel"></span>
                             </a>
                         </li>
@@ -135,7 +135,7 @@
 							{% if type == 'admin' %}
 							<li id="admin">
                             <a href="{{ url_for('admin.view') }}">
-                                <span class="main-link">Admin</span>
+                                <span class="main-link">后台</span>
                                 <span class="jewel"></span>
                             </a>
                         	</li>
@@ -143,26 +143,26 @@
 							{% if config.user_mode() == "teams" %}
 							<li id="team">
 	                            <a href="{{ url_for('teams.private') }}">
-	                                <span class="main-link">Team</span>
+	                                <span class="main-link">队伍</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
 							{% endif %}
 							<li id="user">
 	                            <a href="{{ url_for('users.private') }}">
-	                                <span class="main-link">Profile</span>
+	                                <span class="main-link">个人</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
 							<li id="settings">
 	                            <a href="{{ url_for('views.settings') }}">
-	                                <span class="main-link">Settings</span>
+	                                <span class="main-link">设置</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
 	                        <li id="logout">
 	                            <a href="{{ url_for('auth.logout') }}">
-	                                <span class="main-link">Logout</span>
+	                                <span class="main-link">退出</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
@@ -171,13 +171,13 @@
 						{% if registration_visible() %}
 							<li id="register">
 	                            <a href="{{ url_for('auth.register') }}">
-	                                <span class="main-link">Register</span>
+	                                <span class="main-link">注册</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
 							<li id="login">
 	                            <a href="{{ url_for('auth.login') }}">
-	                                <span class="main-link">Login</span>
+	                                <span class="main-link">登录</span>
 	                                <span class="jewel"></span>
 	                            </a>
 	                        </li>
@@ -186,7 +186,7 @@
 						{% else %}
 						<li id="login">
                             <a href="{{ url_for('auth.login') }}">
-                                <span class="main-link">Login</span>
+                                <span class="main-link">登录</span>
                                 <span class="jewel"></span>
                             </a>
                         </li>
@@ -202,7 +202,7 @@
         </div>
     </div>
     <div id="to-top" class="to-top">
-        <a href="#" class="To the top" title="To the top">
+        <a href="#" class="To the top" title="返回顶部">
             <i class="fa fa-angle-up"></i>
         </a>
     </div>

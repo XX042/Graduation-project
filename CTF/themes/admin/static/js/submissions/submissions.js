@@ -21,8 +21,8 @@ $(document).ready(function() {
       .parent();
 
     ezq({
-      title: "Delete Submission",
-      body: "Are you sure you want to delete correct submission from {0} for challenge {1}".format(
+      title: "删除提交",
+      body: "确定删除 {0} 在题目 {1} 的正确提交吗？".format(
         "<strong>" + htmlentities(team_name) + "</strong>",
         "<strong>" + htmlentities(chal_name) + "</strong>"
       ),

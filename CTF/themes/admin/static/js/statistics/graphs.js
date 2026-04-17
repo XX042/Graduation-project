@@ -50,13 +50,13 @@ function solves_graph() {
     ];
 
     var layout = {
-      title: "Solve Counts",
+      title: "解出次数",
       annotations: annotations,
       xaxis: {
-        title: "Challenge Name"
+        title: "题目名称"
       },
       yaxis: {
-        title: "Amount of Solves"
+        title: "解出数量"
       }
     };
 
@@ -80,18 +80,18 @@ function keys_percentage_graph() {
     var data = [
       {
         values: [solves, fails],
-        labels: ["Correct", "Incorrect"],
+        labels: ["正确", "错误"],
         marker: {
           colors: ["rgb(0, 209, 64)", "rgb(207, 38, 0)"]
         },
-        text: ["Solves", "Fails"],
+        text: ["解出", "错误提交"],
         hole: 0.4,
         type: "pie"
       }
     ];
 
     var layout = {
-      title: "Submission Percentages"
+      title: "提交占比"
     };
 
     $("#keys-pie-graph").empty();
@@ -133,7 +133,7 @@ function category_breakdown_graph() {
     ];
 
     var layout = {
-      title: "Category Breakdown"
+      title: "分类分布"
     };
 
     $("#categories-pie-graph").empty();
@@ -148,6 +148,12 @@ function solve_percentages_graph() {
     script_root + "/api/v1/statistics/challenges/solves/percentages",
     function(response) {
       var res = response.data;
+      var mode_label =
+        user_mode === "users"
+          ? "用户"
+          : user_mode === "teams"
+          ? "队伍"
+          : user_mode;
 
       var names = [];
       var percents = [];
@@ -180,14 +186,12 @@ function solve_percentages_graph() {
       ];
 
       var layout = {
-        title: "Solve Percentages per Challenge",
+        title: "各题解出比例",
         xaxis: {
-          title: "Challenge Name"
+          title: "题目名称"
         },
         yaxis: {
-          title: "Percentage of {0} (%)".format(
-            user_mode.charAt(0).toUpperCase() + user_mode.slice(1)
-          ),
+          title: "{0}占比 (%)".format(mode_label),
           range: [0, 100]
         },
         annotations: annotations

@@ -57,13 +57,13 @@ def register():
         pass_short = len(password) == 0
         pass_long = len(password) > 128
         if names:
-            errors.append("That user name is already taken")
+            errors.append("用户名已被占用")
         if pass_short:
-            errors.append("Pick a longer password")
+            errors.append("密码不能为空")
         if pass_long:
-            errors.append("Pick a shorter password")
+            errors.append("密码过长")
         if name_len:
-            errors.append("Pick a longer user name")
+            errors.append("用户名不能为空")
 
         if len(errors) > 0:
             return render_template(
@@ -120,13 +120,13 @@ def login():
             else:
                 # This user exists but the password is wrong
                 log("logins", "[{date}] {ip} - submitted invalid password for {name}")
-                errors.append("Your username or password is incorrect")
+                errors.append("用户名或密码错误")
                 db.session.close()
                 return render_template("login.html", errors=errors)
         else:
             # This user just doesn't exist
             log("logins", "[{date}] {ip} - submitted invalid account information")
-            errors.append("Your username or password is incorrect")
+            errors.append("用户名或密码错误")
             db.session.close()
             return render_template("login.html", errors=errors)
     else:
@@ -152,8 +152,7 @@ def oauth_login():
     if client_id is None:
         error_for(
             endpoint="auth.login",
-            message="OAuth Settings not configured. "
-            "Ask your CTF administrator to configure MajorLeagueCyber integration.",
+            message="OAuth 未配置，请联系管理员。",
         )
         return redirect(url_for("auth.login"))
 
@@ -170,7 +169,7 @@ def oauth_redirect():
     state = request.args.get("state")
     if session["nonce"] != state:
         log("logins", "[{date}] {ip} - OAuth State validation mismatch")
-        error_for(endpoint="auth.login", message="OAuth State validation mismatch.")
+        error_for(endpoint="auth.login", message="OAuth State 校验失败。")
         return redirect(url_for("auth.login"))
 
     if oauth_code:
@@ -223,7 +222,7 @@ def oauth_redirect():
                     log("logins", "[{date}] {ip} - Public registration via MLC blocked")
                     error_for(
                         endpoint="auth.login",
-                        message="Public registration is disabled. Please try again later.",
+                        message="当前禁止注册，请稍后再试。",
                     )
                     return redirect(url_for("auth.login"))
 
@@ -249,12 +248,12 @@ def oauth_redirect():
             return redirect(url_for("challenges.listing"))
         else:
             log("logins", "[{date}] {ip} - OAuth token retrieval failure")
-            error_for(endpoint="auth.login", message="OAuth token retrieval failure.")
+            error_for(endpoint="auth.login", message="OAuth token 获取失败。")
             return redirect(url_for("auth.login"))
     else:
         log("logins", "[{date}] {ip} - Received redirect without OAuth code")
         error_for(
-            endpoint="auth.login", message="Received redirect without OAuth code."
+            endpoint="auth.login", message="OAuth 回调缺少 code。"
         )
         return redirect(url_for("auth.login"))
 

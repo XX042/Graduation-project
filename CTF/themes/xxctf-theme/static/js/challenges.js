@@ -11,9 +11,9 @@ function loadchal(id) {
 
   if (obj.type === "hidden") {
     ezal({
-      title: "Challenge Hidden!",
-      body: "You haven't unlocked this challenge yet!",
-      button: "Got it!"
+      title: "题目未开放",
+      body: "当前题目尚未解锁。",
+      button: "知道了"
     });
     return;
   }
@@ -192,7 +192,7 @@ function renderSubmissionResponse(response, cb) {
           .split(" ")[0]
       ) +
         1 +
-        " Solves"
+        " 次解出"
     );
 
     answer_input.val("");
@@ -407,7 +407,7 @@ function getsolves(id) {
     response
   ) {
     var data = response.data;
-    $(".challenge-solves").text(parseInt(data.length) + " Solves");
+    $(".challenge-solves").text(parseInt(data.length) + " 次解出");
     var box = $("#challenge-solves-names");
     box.empty();
     for (var i = 0; i < data.length; i++) {

@@ -8,7 +8,7 @@
 	<div class="section-inner">
 	    <div class="container">
 	        <div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
-	            <h3>Users</h3>
+	            <h3>用户</h3>
 	            <div class="divider">//</div>
 	        </div>
 		
@@ -18,10 +18,10 @@
 					<table class="table table-striped">
 						<thead>
 						<tr>
-							<td><b>User</b></td>
-							<td><b>Website</b></td>
-							<td class="d-none d-md-table-cell d-lg-table-cell"><b>Affiliation</b></td>
-							<td class="d-none d-md-table-cell d-lg-table-cell"><b>Country</b></td>
+							<td><b>用户</b></td>
+							<td><b>主页</b></td>
+							<td class="d-none d-md-table-cell d-lg-table-cell"><b>单位</b></td>
+							<td class="d-none d-md-table-cell d-lg-table-cell"><b>地区</b></td>
 						</tr>
 						</thead>
 						<tbody>
@@ -37,7 +37,7 @@
 									{% endif %}
 									{% if user.oauth_id %}
 										<a href="https://majorleaguecyber.org/u/{{ user.name }}">
-											<span class="badge badge-primary">Official</span>
+							<span class="badge badge-primary">认证</span>
 										</a>
 									{% endif %}
 								</td>
@@ -74,7 +74,7 @@
 			{% if pages > 1 %}
 				<div class="row">
 					<div class="col-md-12">
-						<div class="text-center">Page
+						<div class="text-center">页码
 							<br>
 							{% if curr_page != 1 %}
 								<a href="{{ url_for('users.listing', page=curr_page - 1) }}">

@@ -151,11 +151,11 @@ def load(app):
             user_id = get_mode()
 
             if ControlUtil.frequency_limit():
-                return jsonify({'success': False, 'msg': 'Frequency limit, You should wait at least 1 min.'})
+                return jsonify({'success': False, 'msg': '操作过于频繁，请至少等待 1 分钟。'})
             # check whether exist container before
             existContainer = ControlUtil.get_instance(user_id)
             if existContainer:
-                return jsonify({'success': False, 'msg': 'You have boot {} before.'.format(existContainer.challenge.name)})
+                return jsonify({'success': False, 'msg': '你已启动过 {}。'.format(existContainer.challenge.name)})
             else:
                 challenge_id = request.args.get('challenge_id')
                 ControlUtil.check_challenge(challenge_id, user_id)
@@ -163,7 +163,7 @@ def load(app):
                 current_count = DBUtils.get_all_alive_instance_count()
                 if configs.get("aliyun_max_ECS_count") != "None":
                     if int(configs.get("aliyun_max_ECS_count")) <= int(current_count):
-                        return jsonify({'success': False, 'msg': 'Max container count exceed.'})
+                        return jsonify({'success': False, 'msg': '实例数量已达上限。'})
 
                 dynamic_aliyun_challenge = AliyunChallenge.query \
                     .filter(AliyunChallenge.id == challenge_id) \
@@ -175,7 +175,7 @@ def load(app):
                     else:
                         return jsonify({'success': False, 'msg': str(result)})
                 except Exception as e:
-                    return jsonify({'success': True, 'msg':'Failed when launch instance, please contact with the admin.'+e})
+                    return jsonify({'success': True, 'msg':'实例启动失败，请联系管理员。' + str(e)})
         except Exception as e:
             return jsonify({'success': False, 'msg': str(e)})
             
@@ -186,19 +186,19 @@ def load(app):
         user_id = get_mode()
 
         if ControlUtil.frequency_limit():
-            return jsonify({'success': False, 'msg': 'Frequency limit, You should wait at least 1 min.'})
+            return jsonify({'success': False, 'msg': '操作过于频繁，请至少等待 1 分钟。'})
 
         if ControlUtil.destroy_instance(user_id):
             return jsonify({'success': True})
         else:
-            return jsonify({'success': False, 'msg': 'Failed when destroy instance, please contact with the admin!'})
+            return jsonify({'success': False, 'msg': '实例销毁失败，请联系管理员！'})
 
     @ali_blueprint.route('/container', methods=['PATCH'])
     @authed_only
     def renew_instance():
         user_id = get_mode()
         if ControlUtil.frequency_limit():
-            return jsonify({'success': False, 'msg': 'Frequency limit, You should wait at least 1 min.'})
+            return jsonify({'success': False, 'msg': '操作过于频繁，请至少等待 1 分钟。'})
 
         configs = DBUtils.get_all_configs()
         challenge_id = request.args.get('challenge_id')
@@ -206,9 +206,9 @@ def load(app):
         aliyun_max_renew_count = int(configs.get("aliyun_max_renew_count"))
         container = ControlUtil.get_instance(user_id)
         if container is None:
-            return jsonify({'success': False, 'msg': 'Instance not found.'})
+            return jsonify({'success': False, 'msg': '未找到实例。'})
         if container.renew_count >= aliyun_max_renew_count:
-            return jsonify({'success': False, 'msg': 'Max renewal times exceed.'})
+            return jsonify({'success': False, 'msg': '续期次数已达上限。'})
 
         ControlUtil.expired_instance(user_id=user_id, challenge_id=challenge_id)
 

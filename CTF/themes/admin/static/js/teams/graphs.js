@@ -44,7 +44,7 @@ $(document).ready(function() {
         ];
 
         var layout = {
-          title: "Score over Time",
+          title: "分数变化",
           paper_bgcolor: "rgba(0,0,0,0)",
           plot_bgcolor: "rgba(0,0,0,0)",
           hovermode: "closest",
@@ -82,7 +82,7 @@ $(document).ready(function() {
         var graph_data = [
           {
             values: [solves_count, fails_count],
-            labels: ["Solves", "Fails"],
+            labels: ["解出", "错误提交"],
             marker: {
               colors: ["rgb(0, 209, 64)", "rgb(207, 38, 0)"]
             },
@@ -92,7 +92,7 @@ $(document).ready(function() {
         ];
 
         var layout = {
-          title: "Solve Percentages",
+          title: "解题占比",
           paper_bgcolor: "rgba(0,0,0,0)",
           plot_bgcolor: "rgba(0,0,0,0)",
           legend: {
@@ -147,7 +147,7 @@ $(document).ready(function() {
       ];
 
       var layout = {
-        title: "Category Breakdown",
+        title: "分类分布",
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
         legend: {

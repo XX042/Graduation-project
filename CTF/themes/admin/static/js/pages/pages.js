@@ -4,8 +4,8 @@ $(document).ready(function() {
     var name = elem.attr("page-route");
     var page_id = elem.attr("page-id");
     ezq({
-      title: "Delete " + name,
-      body: "Are you sure you want to delete {0}?".format(
+      title: "删除 " + name,
+      body: "确定删除 {0} 吗？".format(
         "<strong>" + htmlentities(name) + "</strong>"
       ),
       success: function() {

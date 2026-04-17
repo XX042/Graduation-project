@@ -5,11 +5,11 @@
         <div class="section-inner">
             <div class="container">
                 <div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
-                    <h3>Notification</h3>
+                    <h3>通知</h3>
                     <div class="divider">//</div>
                 </div>
                 
-                <!--<h3 class="timeline-header">Education</h3>-->
+                <!--<h3 class="timeline-header">公告</h3>-->
                 <div class="timeline">
                 {% for notification in notifications %}
                     <div class="timeline-block">
@@ -21,7 +21,7 @@
                                 <span>
                                     <i class="fa fa-calendar" aria-hidden="true"></i> 
                                     <script>
-                                            document.write(moment("{{ notification.date | isoformat }}").local().format('MMMM Do, h:mm:ss A'))
+                                            document.write(moment("{{ notification.date | isoformat }}").local().format('YYYY-MM-DD HH:mm:ss'))
                                         </script>
                                 </span>
                                 <!--{{ notification.date | isoformat }}-->

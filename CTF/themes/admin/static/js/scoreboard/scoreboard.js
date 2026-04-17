@@ -30,11 +30,11 @@ function toggle_account(elem) {
         if (hidden) {
           btn.attr("state", "hidden");
           btn.addClass("btn-danger").removeClass("btn-success");
-          btn.text("Hidden");
+          btn.text("已隐藏");
         } else {
           btn.attr("state", "visible");
           btn.addClass("btn-success").removeClass("btn-danger");
-          btn.text("Visible");
+          btn.text("已显示");
         }
       }
     });

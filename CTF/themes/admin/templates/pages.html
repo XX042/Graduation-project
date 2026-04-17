@@ -6,9 +6,9 @@
 {% block content %}
 <div class="jumbotron">
 	<div class="container">
-		<h1>Pages
+		<h1>页面
 			<a class="no-decoration" href="{{ url_for('admin.pages_new') }}">
-				<span class="create-page" role="button" data-toggle="tooltip" title="Create Page">
+				<span class="create-page" role="button" data-toggle="tooltip" title="创建页面">
 					<i class="btn-fa fas fa-plus-circle"></i>
 				</span>
 			</a>
@@ -22,12 +22,12 @@
 			<table id="pages" class="table table-striped">
 				<thead>
 				<tr>
-					<td><b>Title</b></td>
-					<td><b>Route</b></td>
-					<td class="text-center"><b>Authentication</b></td>
-					<td class="text-center"><b>Hidden</b></td>
-					<td class="text-center"><b>Published</b></td>
-					<td class="text-center" width="10px"><b>Settings</b></td>
+					<td><b>标题</b></td>
+					<td><b>路由</b></td>
+					<td class="text-center"><b>认证</b></td>
+					<td class="text-center"><b>隐藏</b></td>
+					<td class="text-center"><b>发布</b></td>
+					<td class="text-center" width="10px"><b>操作</b></td>
 				</tr>
 				</thead>
 				<tbody>
@@ -43,31 +43,31 @@
 						</td>
 						<td class="text-center">
 							{% if page.auth_required %}
-							Required
+							需要登录
 							{% else %}
 							{% endif %}
 						</td>
 						<td class="text-center">
 							{% if page.hidden %}
-								Hidden
+								隐藏
 							{% else %}
 							{% endif %}
 						</td>
 						<td class="text-center">
 							{% if page.draft %}
-								Draft
+								草稿
 							{% else %}
-								Published
+								已发布
 							{% endif %}
 						</td>
 						<td class="text-center">
 							<span class="edit-page" data-toggle="tooltip" data-placement="top"
-								  title="Edit {{ page.route }}">
+							  title="编辑 {{ page.route }}">
 								<a class="no-decoration" href="{{ url_for('admin.pages_detail', page_id=page.id) }}"><i class="btn-fa fas fa-edit"></i></a>
 							</span>
 							<span class="delete-page" page-id="{{ page.id }}" page-route="{{ page.route }}"
 								  page-title="{{ page.title }}" data-toggle="tooltip" data-placement="top"
-								  title="Delete {{ page.route }}">
+							  title="删除 {{ page.route }}">
 								<i class="btn-fa fas fa-times"></i>
 							</span>
 						</td>

@@ -7,7 +7,7 @@ $(document).ready(function() {
     formData.append("type", "challenge");
     var pg = ezpg({
       width: 0,
-      title: "Upload Progress"
+      title: "上传进度"
     });
     $.ajax({
       url: script_root + "/api/v1/files",
@@ -55,8 +55,8 @@ $(document).ready(function() {
       .parent()
       .parent();
     ezq({
-      title: "Delete Files",
-      body: "Are you sure you want to delete this file?",
+      title: "删除文件",
+      body: "确定删除这个文件吗？",
       success: function() {
         CTF.fetch("/api/v1/files/" + file_id, {
           method: "DELETE"

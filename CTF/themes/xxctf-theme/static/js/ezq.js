@@ -25,14 +25,14 @@ var progress =
 
 var error_template =
   '<div class="alert alert-danger alert-dismissable" role="alert">\n' +
-  '  <span class="sr-only">Error:</span>\n' +
+  '  <span class="sr-only">错误：</span>\n' +
   "  {0}\n" +
   '  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>\n' +
   "</div>";
 
 var success_template =
   '<div class="alert alert-success alert-dismissable submit-row" role="alert">\n' +
-  "  <strong>Success!</strong>\n" +
+  "  <strong>成功！</strong>\n" +
   "  {0}\n" +
   '  <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>\n' +
   "</div>";
@@ -60,9 +60,9 @@ function ezq(args) {
   var res = modal.format(args.title, args.body);
   var obj = $(res);
   var deny =
-    '<button type="button" class="btn btn-danger" data-dismiss="modal">No</button>';
+    '<button type="button" class="btn btn-danger" data-dismiss="modal">取消</button>';
   var confirm = $(
-    '<button type="button" class="btn btn-primary" data-dismiss="modal">Yes</button>'
+    '<button type="button" class="btn btn-primary" data-dismiss="modal">确认</button>'
   );
 
   obj.find(".modal-footer").append(deny);

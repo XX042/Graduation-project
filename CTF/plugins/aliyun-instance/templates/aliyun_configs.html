@@ -3,7 +3,7 @@
 {% block content %}
 <div class="jumbotron">
 	<div class="container">
-		<h1>Aliyun Instance Configuration</h1>
+		<h1>阿里云实例配置</h1>
 	</div>
 </div>
 <div class="container">
@@ -11,19 +11,19 @@
 		<div class="col-md-3">
 			<ul class="nav nav-pills flex-column">
 				<li class="nav-item">
-					<a class="nav-link rounded-0 active" href="#aliyun" role="tab" data-toggle="tab">Aliyun Instance Settings</a>
+					<a class="nav-link rounded-0 active" href="#aliyun" role="tab" data-toggle="tab">阿里云实例设置</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link rounded-0" href="/plugins/aliyun-instance/admin/containers">Containers</a>
+					<a class="nav-link rounded-0" href="/plugins/aliyun-instance/admin/containers">实例列表</a>
 				</li>
 			</ul>
 		</div>
 		<div class="col-md-9">
 			{% for error in errors %}
 				<div class="alert alert-danger alert-dismissable" role="alert">
-					<span class="sr-only">Error:</span>
+					<span class="sr-only">错误：</span>
 					{{ error }}
-					<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<button type="button" class="close" data-dismiss="alert" aria-label="关闭">
 						<span aria-hidden="true">×</span>
 					</button>
 				</div>

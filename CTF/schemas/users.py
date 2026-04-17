@@ -21,7 +21,7 @@ class UserSchema(ma.ModelSchema):
         required=True,
         allow_none=False,
         validate=[
-            validate.Length(min=1, max=128, error="User names must not be empty")
+            validate.Length(min=1, max=128, error="用户名不能为空")
         ],
     )
     website = field_for(
@@ -30,7 +30,7 @@ class UserSchema(ma.ModelSchema):
         validate=[
             # This is a dirty hack to let website accept empty strings so you can remove your website
             lambda website: validate.URL(
-                error="Websites must be a proper URL starting with http or https",
+                error="网站必须是 http 或 https 开头的 URL",
                 schemes={"http", "https"},
             )(website)
             if website
@@ -52,33 +52,23 @@ class UserSchema(ma.ModelSchema):
             user_id = data.get("id")
             if user_id:
                 if existing_user and existing_user.id != user_id:
-                    raise ValidationError(
-                        "User name has already been taken", field_names=["name"]
-                    )
+                    raise ValidationError("用户名已被占用", field_names=["name"])
             else:
                 if existing_user:
                     if current_user:
                         if current_user.id != existing_user.id:
-                            raise ValidationError(
-                                "User name has already been taken", field_names=["name"]
-                            )
+                            raise ValidationError("用户名已被占用", field_names=["name"])
                     else:
-                        raise ValidationError(
-                            "User name has already been taken", field_names=["name"]
-                        )
+                        raise ValidationError("用户名已被占用", field_names=["name"])
         else:
             if name == current_user.name:
                 return data
             else:
                 name_changes = get_config("name_changes", default=True)
                 if bool(name_changes) is False:
-                    raise ValidationError(
-                        "Name changes are disabled", field_names=["name"]
-                    )
+                    raise ValidationError("当前禁止修改名称", field_names=["name"])
                 if existing_user:
-                    raise ValidationError(
-                        "User name has already been taken", field_names=["name"]
-                    )
+                    raise ValidationError("用户名已被占用", field_names=["name"])
 
     @pre_load
     def validate_password_confirmation(self, data):
@@ -90,9 +80,7 @@ class UserSchema(ma.ModelSchema):
             pass
         else:
             if password and (bool(confirm) is False):
-                raise ValidationError(
-                    "Please confirm your current password", field_names=["confirm"]
-                )
+                raise ValidationError("请确认当前密码", field_names=["confirm"])
 
             if password and confirm:
                 test = verify_password(
@@ -101,9 +89,7 @@ class UserSchema(ma.ModelSchema):
                 if test is True:
                     return data
                 else:
-                    raise ValidationError(
-                        "Your previous password is incorrect", field_names=["confirm"]
-                    )
+                    raise ValidationError("原密码错误", field_names=["confirm"])
             else:
                 data.pop("password", None)
                 data.pop("confirm", None)

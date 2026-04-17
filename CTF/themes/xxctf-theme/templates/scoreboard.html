@@ -5,7 +5,7 @@
 	<div class="section-inner">
 	    <div class="container">
 	        <div class="section-header" data-100p-top="transform[swing]:translateY(-25px);opacity[swing]:0" data-75p-top="transform[swing]:translateY(0);opacity[swing]:1">
-	            <h3>Scoreboard</h3>
+	            <h3>排行榜</h3>
 	            <div class="divider">//</div>
 	        </div>
 			{% if errors %}
@@ -20,7 +20,7 @@
 				{% if score_frozen %}
 				<div class="row">
 					<div class="col-md-12">
-						<h1 class="text-center">Scoreboard has been frozen.</h1>
+						<h1 class="text-center">排行榜已冻结。</h1>
 					</div>
 				</div>
 				{% endif %}
@@ -37,9 +37,9 @@
 						<table class="table table-striped">
 							<thead>
 								<tr>
-									<td scope="col" width="10px"><b>Place</b></td>
-									<td scope="col"><b>Team</b></td>
-									<td scope="col"><b>Score</b></td>
+							<td scope="col" width="10px"><b>排名</b></td>
+							<td scope="col"><b>队伍</b></td>
+							<td scope="col"><b>分数</b></td>
 								</tr>
 							</thead>
 							<tbody>
@@ -53,11 +53,11 @@
 											{% if standing.oauth_id %}
 												{% if get_config('user_mode') == 'teams' %}
 												<a href="https://majorleaguecyber.org/t/{{ standing.name }}">
-													<span class="badge badge-primary">Official</span>
+										<span class="badge badge-primary">认证</span>
 												</a>
 												{% elif get_config('user_mode') == 'users' %}
 												<a href="https://majorleaguecyber.org/u/{{ standing.name }}">
-													<span class="badge badge-primary">Official</span>
+										<span class="badge badge-primary">认证</span>
 												</a>
 												{% endif %}
 											{% endif %}
