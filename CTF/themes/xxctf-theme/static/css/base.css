@@ -158,3 +158,9 @@ select.form-control {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.section-hero .table-container-inner img.ctf_logo[src$="brand-mark.png"],
+.section-hero .table-container-inner > div > div[data-350],
+.section-hero .table-container-inner > div > p {
+  display: none !important;
+}
